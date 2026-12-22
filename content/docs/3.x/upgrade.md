@@ -32,6 +32,7 @@ This guide covers upgrading to Laracord 3 from 2.x. We try to document every bre
 - [Cooldown Messages](#content-cooldown-messages)
 - [Voice](#content-voice)
 - [Retrieving Components](#content-retrieving-components)
+- [Hidden Fields](#content-hidden-fields)
 - [Tinker](#content-tinker)
 - [Building Your Bot](#content-building-your-bot)
 
@@ -347,6 +348,17 @@ If your bot joins voice channels, set the `disableVoiceClient` option in your `c
 _Low impact_
 
 The `getRegisteredCommands`, `getRegisteredContextMenus`, `getRegisteredEvents`, `getRegisteredServices`, and `getRegisteredInteractions` methods have been replaced by `getCommands`, `getContextMenus`, `getEvents`, `getTasks`, and `getInteractions`. Slash commands are now retrieved separately using the `getSlashCommands` method.
+
+## Hidden Fields
+
+_Low impact_
+
+The `condition` argument of the `field` and `codeField` methods has been renamed to `hidden`:
+
+```php
+->field('Coins', $coins, condition: $coins === 0) // [code! remove]
+->field('Coins', $coins, hidden: $coins === 0) // [code! add]
+```
 
 ## Tinker
 
