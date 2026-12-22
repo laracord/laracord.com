@@ -30,7 +30,7 @@
           <x-docs-search :version="$version" class="w-full" />
         </div>
 
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-1 sm:gap-4">
           <button
             @click="sidebarOpen = !sidebarOpen"
             aria-label="Toggle sidebar menu"
@@ -60,9 +60,9 @@
             <button
               @click="open = !open"
               @click.away="open = false"
-              class="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-600 dark:text-white/80 hover:text-gray-800 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-[#1a1a1a] rounded-lg transition-all duration-200"
+              class="inline-flex items-center gap-1 px-2 py-2 sm:gap-2 sm:px-3 text-sm font-medium whitespace-nowrap text-gray-600 dark:text-white/80 hover:text-gray-800 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-[#1a1a1a] rounded-lg transition-all duration-200"
             >
-              <span>Version {{ $version }}</span>
+              <span><span class="sr-only sm:not-sr-only">Version</span> {{ $version }}</span>
               <span :class="{ 'rotate-180': open }" class="transition-transform duration-200">
                 <x-lucide-chevron-down class="w-4 h-4" />
               </span>
@@ -100,7 +100,8 @@
             href="https://github.com/laracord/laracord"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center w-9 h-9 rounded-lg hover:bg-gray-200 dark:hover:bg-[#1a1a1a] transition-colors"
+            aria-label="GitHub"
+            class="hidden min-[22rem]:inline-flex items-center justify-center w-9 h-9 rounded-lg hover:bg-gray-200 dark:hover:bg-[#1a1a1a] transition-colors"
           >
             <x-lucide-github class="w-5 h-5 text-gray-600 dark:text-white/80" />
           </a>
