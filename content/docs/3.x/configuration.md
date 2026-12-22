@@ -172,7 +172,7 @@ The `options` array is passed to [DiscordPHP](https://github.com/discord-php/Dis
 | `loadAllMembers` | Load the members of every server when your bot starts. |
 | `storeMessages` | Keep the messages your bot receives in memory. |
 | `retrieveBans` | Load the bans of every server when your bot starts. |
-| `disableVoiceClient` | Disable support for voice channels. |
+| `disableVoiceClient` | Disable support for [voice channels](/docs/3.x/voice). |
 
 ### Timestamps
 

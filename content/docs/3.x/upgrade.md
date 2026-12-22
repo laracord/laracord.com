@@ -341,7 +341,7 @@ The `$cooldownMessage` property and `getCooldownMessage` method have been remove
 
 _Low impact_
 
-If your bot joins voice channels, set the `disableVoiceClient` option in your `config/discord.php` file to `false`.
+Voice support is now disabled by default, and Discord requires voice channels to be encrypted. If your bot joins voice channels, follow the [voice documentation](/docs/3.x/voice) to enable it.
 
 ## Retrieving Components
 
