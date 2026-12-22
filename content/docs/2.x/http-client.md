@@ -1,5 +1,6 @@
 ---
 slug: http-client
+version: 2.x
 title: 'HTTP Client'
 description: "Make use of Laravel's expressive API around the Guzzle HTTP client in your Discord bot."
 priority: 6

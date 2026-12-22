@@ -1,5 +1,6 @@
 ---
 slug: livewire
+version: 2.x
 title: 'Livewire'
 description: "Laracord's HTTP server includes support for Laravel Livewire making simple web admin interfaces for your bot a breeze."
 priority: 1

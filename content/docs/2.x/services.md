@@ -1,5 +1,6 @@
 ---
 slug: services
+version: 2.x
 title: 'Services'
 description: 'Create services alongside your Laracord Discord bot to run asynchronous tasks.'
 priority: 5

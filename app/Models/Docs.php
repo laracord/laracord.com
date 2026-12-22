@@ -25,7 +25,7 @@ class Docs extends Model
     public static function schema(Blueprint $table)
     {
         $table->string('slug');
-        $table->string('version')->default('2.x');
+        $table->string('version')->default('3.x');
         $table->string('title');
         $table->string('description')->nullable();
         $table->string('group')->nullable();

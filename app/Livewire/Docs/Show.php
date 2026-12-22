@@ -22,9 +22,18 @@ class Show extends Component
     public string $version;
 
     /**
+     * The available versions.
+     */
+    protected array $versions = [
+        '3.x',
+        '2.x',
+    ];
+
+    /**
      * The navigation groups.
      */
     protected array $groups = [
+        'Prologue',
         'Getting Started',
         'Usage',
         'Digging Deeper',
@@ -38,9 +47,10 @@ class Show extends Component
     public function mount(string $version, string $page): void
     {
         abort_if(Str::startsWith($page, '_'), 404);
-        abort_unless(in_array($version, ['2.x']), 404);
+        abort_unless(in_array($version, $this->versions), 404);
 
         $this->version = $version;
+
         $this->page = Docs::where('version', $this->version)
             ->where('slug', $page)
             ->firstOrFail();
@@ -80,7 +90,23 @@ class Show extends Component
             'docs' => $docs,
             'menu' => $menu,
             'version' => $this->version,
+            'versions' => $this->getVersionUrls(),
         ]);
+    }
+
+    /**
+     * Get the URL of the page in every version.
+     */
+    private function getVersionUrls(): array
+    {
+        return collect($this->versions)
+            ->mapWithKeys(fn (string $version) => [$version => route('docs.show', [
+                'version' => $version,
+                'page' => Docs::where('version', $version)->where('slug', $this->page->slug)->exists()
+                    ? $this->page->slug
+                    : 'installation',
+            ])])
+            ->all();
     }
 
     /**

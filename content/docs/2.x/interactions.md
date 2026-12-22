@@ -1,5 +1,6 @@
 ---
 slug: interactions
+version: 2.x
 title: 'Interactions'
 description: 'Easily handle interactions in your Discord messages and commands.'
 priority: 2

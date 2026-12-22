@@ -1,5 +1,6 @@
 ---
 slug: structure
+version: 2.x
 title: 'Directory Structure'
 description: 'If you are comfortable with Laravel, Laracord provides a very familiar starting point.'
 priority: 3

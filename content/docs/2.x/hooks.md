@@ -1,5 +1,6 @@
 ---
 slug: hooks
+version: 2.x
 title: 'Hooks'
 description: 'Laracord has support for 45+ Discord hooks out of the box.'
 priority: 2

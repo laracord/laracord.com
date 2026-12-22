@@ -1,5 +1,6 @@
 ---
 slug: messages
+version: 2.x
 title: 'Messages'
 description: 'Send beautiful, powerful embed messages with your Discord bot with zero configuration.'
 priority: 1

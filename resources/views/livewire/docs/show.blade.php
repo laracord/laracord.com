@@ -78,19 +78,21 @@
               x-transition:leave-end="opacity-0 translate-y-1"
               class="absolute top-full right-0 mt-2 w-32 bg-white dark:bg-[#1a1a1a] border border-gray-300 dark:border-[#333333]/50 rounded-xl shadow-2xl overflow-hidden"
             >
-              <div class="py-2">
-                <a
-                  href="{{ route('docs.show', ['version' => '2.x', 'page' => $page->slug]) }}"
-                  wire:navigate
-                  @class([
-                    'block px-4 py-2.5 text-sm transition-colors',
-                    'text-primary-500 bg-primary-500/10' => $version === '2.x',
-                    'text-gray-600 dark:text-white/70 hover:text-gray-800 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#2a2a2a]' => $version !== '2.x',
-                  ])
-                >
-                  Version 2.x
-                </a>
-              </div>
+              @foreach ($versions as $v => $url)
+                <div class="py-2">
+                  <a
+                    href="{{ $url }}"
+                    wire:navigate
+                    @class([
+                      'block px-4 py-2.5 text-sm transition-colors',
+                      'text-primary-500 bg-primary-500/10' => $v === $page->version,
+                      'text-gray-600 dark:text-white/70 hover:text-gray-800 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#2a2a2a]' => $v !== $page->version,
+                    ])
+                  >
+                    Version {{ $v }}
+                  </a>
+                </div>
+              @endforeach
             </div>
           </div>
 

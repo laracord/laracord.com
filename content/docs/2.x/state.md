@@ -1,5 +1,6 @@
 ---
 slug: state
+version: 2.x
 title: 'State'
 description: 'Easily access the full state of your Laracord Discord bot in any class.'
 priority: 1

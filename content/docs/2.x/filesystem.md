@@ -1,5 +1,6 @@
 ---
 slug: filesystem
+version: 2.x
 title: 'Filesystem'
 description: "Make use of Laravel's powerful filesystem abstraction powered by Flysystem."
 priority: 5
