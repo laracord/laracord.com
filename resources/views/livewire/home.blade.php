@@ -507,60 +507,6 @@
       </div>
     </section>
 
-    {{--
-    <section class="py-24 px-4 relative">
-      <div class="max-w-6xl mx-auto relative z-10">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-balance text-white mb-5">
-            Built with <span class="text-primary-500">Developers</span> in Mind
-          </h2>
-
-          <p class="text-lg text-white/60 max-w-2xl mx-auto leading-relaxed text-balance">
-            Join thousands of other developers who are building amazing Discord bots with Laracord.
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-8">
-          @foreach ([
-            ['name' => 'Jamie Parker', 'role' => 'Laravel Developer', 'testimonial' => 'Coming from Laravel web development, Laracord feels like home. Eloquent models for Discord data, familiar artisan commands, and zero learning curve. Built our moderation bot in hours, not days.'],
-            ['name' => 'Taylor Kim', 'role' => 'Gaming Community Owner', 'testimonial' => 'Our 15k member server needed custom leveling and economy features. Laracord\'s database integration made complex user tracking trivial. The slash command auto-sync saved us countless deployment headaches.'],
-            ['name' => 'Chris Anderson', 'role' => 'DevOps Engineer', 'testimonial' => 'Switched from Discord.js to Laracord for our company bot. The Laravel Zero foundation means proper logging, caching, and queue handling out of the box. Production-ready from day one.']
-          ] as $item)
-            <div class="bg-[#1a1a1a]/50 backdrop-blur-sm flex flex-col border-[#333333] rounded-xl p-6 hover:border-primary-500/50 hover:shadow-[0_0_30px_rgba(229,57,43,0.15)] hover:scale-[1.02] transition-all duration-300 group">
-              <div class="flex items-center mb-4">
-                @for ($i = 0; $i < 5; $i++)
-                  <x-lucide-star class="w-4 h-4 text-primary-500 fill-current" />
-                @endfor
-              </div>
-
-              <x-lucide-quote class="w-8 h-8 text-primary-500/50 mb-4" />
-
-              <p class="text-white/80 leading-relaxed mb-6 italic">
-                &ldquo;{{ $item['testimonial'] }}&rdquo;
-              </p>
-
-              <div class="flex items-center mt-auto">
-                <img
-                  src="https://i.pravatar.cc/60" alt="{{ $item['name'] }}"
-                  class="w-12 h-12 rounded-full border-2 border-primary-500/20"
-                />
-
-                <div class="ml-4">
-                  <h4 class="font-semibold text-white group-hover:text-primary-500 transition-colors duration-300">
-                    {{ $item['name'] }}
-                  </h4>
-
-                  <p class="text-sm text-white/80">
-                    {{ $item['role'] }}
-                  </p>
-                </div>
-              </div>
-            </div>
-          @endforeach
-        </div>
-      </div>
-    </section> --}}
-
     <section class="py-24 px-4 relative">
       <div class="max-w-6xl mx-auto relative z-10">
         <div class="text-center mb-16">
