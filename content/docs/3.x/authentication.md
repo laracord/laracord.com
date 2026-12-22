@@ -80,6 +80,7 @@ $router
 You may access the user who is logged in using the `user` method of the request:
 
 ```php
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
 public function __invoke(Request $request): View

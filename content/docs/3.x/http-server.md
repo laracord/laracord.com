@@ -60,7 +60,7 @@ Routes do not have any middleware by default. Laravel's middleware groups are av
 
 To create a [controller](https://laravel.com/docs/controllers), use the `make:controller` command:
 
-```bash
+```shell
 php laracord make:controller StatsController --invokable
 ```
 
@@ -117,13 +117,13 @@ To allow users to log in using their Discord account, check out the [authenticat
 
 Routes that use the `api` or `auth.token` middleware may only be accessed using an API token. You may generate one for a user by passing their Discord user ID to the `bot:token` command:
 
-```bash
+```shell
 php laracord bot:token 123456789012345678
 ```
 
 The token should be sent in the `Authorization` header of each request:
 
-```bash
+```shell
 curl http://localhost:8080/stats \
     -H "Authorization: Bearer your-token"
 ```

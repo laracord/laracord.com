@@ -15,7 +15,7 @@ Tasks run repeatedly in the background for as long as your bot is connected to D
 
 To create a new task, use the `make:task` command:
 
-```bash
+```shell
 php laracord make:task UpdateStatus
 ```
 
@@ -72,7 +72,7 @@ $this
 
 ### Long-Running Tasks
 
-Tasks run in the same process as your bot, so your bot is not able to respond to anyone while a task is busy. When a task needs to wait on something, such as an API, you should use an [asynchronous request](/docs/3.x/http-client).
+Tasks run in the same process as your bot, so your bot is not able to respond to anyone while a task is busy, such as when it processes a large file. Waiting for a response from the [HTTP client](/docs/3.x/http-client) does not hold up your bot.
 
 ## Stopping Tasks
 

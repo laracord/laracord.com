@@ -146,13 +146,3 @@ php laracord coins:reset
 ```
 
 Console commands have access to your database but are not connected to Discord.
-
-## Startup Messages
-
-When your bot starts, it shows its commands and, if it is not in a server yet, a link to invite it. To hide them, use the following methods in your `BotServiceProvider`:
-
-```php
-return $bot
-    ->hideCommands()
-    ->hideInvite();
-```

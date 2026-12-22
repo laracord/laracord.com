@@ -31,7 +31,7 @@ For other databases, check out the [Laravel documentation](https://laravel.com/d
 
 Migrations describe the tables of your database. To create one, use the `make:migration` command:
 
-```bash
+```shell
 php laracord make:migration add_coins_to_users_table
 ```
 
@@ -70,7 +70,7 @@ return new class extends Migration
 
 Your migrations are run each time your bot starts. If you would rather run them yourself, use the `--no-migrate` option:
 
-```bash
+```shell
 php laracord migrate
 
 php laracord bot:boot --no-migrate
@@ -134,7 +134,7 @@ class WorkCommand extends Command
 
 To create a model along with its migration, use the `make:model` command:
 
-```bash
+```shell
 php laracord make:model Ticket --migration
 ```
 

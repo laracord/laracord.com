@@ -45,6 +45,8 @@ $this->logger()->warning('The order could not be delivered.', [
 When something goes wrong in a command, event, or task, the error is logged and your bot keeps running. If you catch an exception yourself, you may still log it using Laravel's `report` function:
 
 ```php
+use Throwable;
+
 try {
     $order->deliver();
 } catch (Throwable $e) {
@@ -65,8 +67,6 @@ You may configure the log file using the following environment variables:
 | `LOG_MAX_SIZE` | The size in megabytes at which a new file is started. | `10` |
 | `LOG_MAX_FILES` | The number of old files to keep. | `5` |
 | `LOG_FLUSH_INTERVAL` | The number of seconds between writes. Errors are written immediately. | `30` |
-
-To change the format of the time shown in the console, use the `timestamp` option in your `config/discord.php` file. You may set it to `false` to hide it.
 
 ### Other Channels
 

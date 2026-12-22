@@ -17,7 +17,7 @@ If you would like Discord to suggest your commands to users as they type, you sh
 
 To create a new command, use the `make:command` command:
 
-```bash
+```shell
 php laracord make:command RollCommand
 ```
 

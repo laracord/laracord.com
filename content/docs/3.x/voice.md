@@ -21,7 +21,7 @@ Discord also requires voice channels to be encrypted using its [libdave](https:/
 bash vendor/discord-php-helpers/voice/scripts/setup-libdave.sh
 ```
 
-The library is placed in the `.cache` directory. Since it is different for each operating system, you should add `/.cache` to your `.gitignore` file and run the command on your server as well.
+The library is placed in the `.cache` directory. Since it is different for each operating system, you should add `/.cache` to your `.gitignore` file and download the library on your server as well. If your server runs a [build](/docs/3.x/deployment), copy the script to it and run it in the same directory.
 
 Finally, set the `disableVoiceClient` option in your `config/discord.php` file to `false`:
 

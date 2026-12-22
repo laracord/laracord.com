@@ -15,7 +15,7 @@ Context menus are shown under **Apps** when a user right-clicks a message or ano
 
 To create a new context menu, use the `make:menu` command:
 
-```bash
+```shell
 php laracord make:menu ReportMenu
 ```
 

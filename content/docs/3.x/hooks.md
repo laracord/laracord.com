@@ -26,12 +26,10 @@ use Laracord\Laracord;
 public function bot(Laracord $bot): Laracord
 {
     return $bot->registerHook(Hook::AFTER_BOOT, function (Laracord $bot) {
-        $activity = $bot->discord()->factory(Activity::class, [
-            'type' => Activity::TYPE_WATCHING,
+        $bot->discord()->updatePresence(new Activity($bot->discord(), [
             'name' => 'over the server',
-        ]);
-
-        $bot->discord()->updatePresence($activity);
+            'type' => Activity::TYPE_WATCHING,
+        ]));
     });
 }
 ```

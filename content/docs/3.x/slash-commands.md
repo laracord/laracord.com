@@ -21,7 +21,7 @@ When your bot boots, its slash commands are created, updated, and deleted on Dis
 
 To create a new slash command, use the `make:slash-command` command:
 
-```bash
+```shell
 php laracord make:slash-command RollCommand
 ```
 
@@ -275,7 +275,8 @@ Autocomplete is available for text and number options, and Discord shows up to 2
 
 ## Restricting Slash Commands
 
-Slash commands support the same `admin`, `guild`, `directMessage`, `enabled`, and `isEnabled` options as [commands](/docs/3.x/commands#content-restricting-commands). 
+Slash commands support the same `admin`, `guild`, `directMessage`, `enabled`, and `isEnabled` options as [commands](/docs/3.x/commands#content-restricting-commands).
+
 When someone who is not an admin uses an admin command, they are told that they do not have permission. You may change this response in the `bot` method of your `BotServiceProvider`:
 
 ```php
@@ -317,15 +318,4 @@ protected bool $nsfw = true;
 
 ### Rate Limiting
 
-You may limit how often a user is able to use a command using the `ThrottleCommands` [middleware](/docs/3.x/middleware). For example, the following command may be used five times per minute:
-
-```php
-use Laracord\Commands\Middleware\ThrottleCommands;
-
-/**
- * The middleware to be applied to the command.
- */
-protected array $middleware = [
-    ThrottleCommands::class.':5,1',
-];
-```
+Slash commands do not support the `cooldown` property. To limit how often a user is able to use a command, add the [rate limiting middleware](/docs/3.x/middleware#content-rate-limiting) to it.

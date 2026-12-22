@@ -246,6 +246,24 @@ $this
     ->send('123456789012345678');
 ```
 
+## Dates
+
+Discord is able to show a date in the timezone of each user. To include one in your message, use the `toDiscord` method:
+
+```php
+$date = now()->addHours(2);
+
+$this
+    ->message("The event starts {$date->toDiscord()}.")
+    ->reply($message);
+```
+
+This is shown as "in 2 hours". To use another [format](https://discord.com/developers/docs/reference#message-formatting-timestamp-styles), such as the full date and time, provide its letter:
+
+```php
+$date->toDiscord('F');
+```
+
 ## Files
 
 You may attach a file to a message by providing its contents and name:

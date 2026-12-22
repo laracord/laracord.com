@@ -55,7 +55,7 @@ Cache::forget('motd');
 
 You may remove every value using the `cache:clear` command:
 
-```bash
+```shell
 php laracord cache:clear
 ```
 

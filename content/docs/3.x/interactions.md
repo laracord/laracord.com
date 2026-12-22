@@ -47,15 +47,17 @@ $interaction->acknowledge();
 An interaction fails if your bot does not respond within three seconds. When you need more time, such as when waiting on an API, let the user know that your bot is working on it and send the response once it is ready:
 
 ```php
-use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 
 $interaction
     ->acknowledgeWithResponse(ephemeral: true)
-    ->then(fn () => Http::getAsync('https://api.example.com/report'))
-    ->then(fn (Response $response) => $interaction->updateOriginalResponse(
-        $this->message($response->body())->build()
-    ));
+    ->then(function () use ($interaction) {
+        $response = Http::get('https://api.example.com/report');
+
+        $interaction->updateOriginalResponse(
+            $this->message($response->body())->build()
+        );
+    });
 ```
 
 ## Interaction Routes

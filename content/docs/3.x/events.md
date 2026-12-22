@@ -15,7 +15,7 @@ Discord lets your bot know when something happens, such as when a member joins a
 
 To create a new event, use the `make:event` command:
 
-```bash
+```shell
 php laracord make:event WelcomeMember
 ```
 

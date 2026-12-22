@@ -52,7 +52,7 @@ To access the plugin from one of its classes, use the `getPlugin` method:
 
 namespace Acme\Welcome;
 
-use Discord\Parts\User\Member;
+use Discord\Parts\Guild\Member\Member;
 use Discord\WebSockets\Event as Events;
 use Laracord\Events\Event;
 
