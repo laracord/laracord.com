@@ -76,6 +76,27 @@ public function handle(Message $message, Discord $discord): void
 }
 ```
 
+## Queueing Work
+
+If an event needs to do something slow, you may dispatch a [queued job](https://laravel.com/docs/queues) from its `handle` method:
+
+```php
+public function handle(Member $member, Discord $discord): void
+{
+    SendWelcomeEmail::dispatch($member->id);
+}
+```
+
+You should pass simple values to the job, such as an ID or a name, instead of Discord objects.
+
+Jobs are stored in your database by default. Before using them, create the `jobs` table and start a queue worker:
+
+```shell
+php laracord make:queue-table
+php laracord migrate
+php laracord queue:work
+```
+
 ## Disabling Events
 
 You may disable an event by setting its `enabled` property to `false`:
