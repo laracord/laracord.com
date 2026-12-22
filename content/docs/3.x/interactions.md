@@ -218,6 +218,18 @@ $this
     ->checkbox('You may contact me', key: 'contact')
 ```
 
+Select menus support the same [types](/docs/3.x/messages#content-users-roles-and-channels) as messages. Any other options supported by Discord may be set using the `options` argument. For example, you may only allow text channels to be selected:
+
+```php
+use Discord\Parts\Channel\Channel;
+
+$this
+    ->modal('Announcement')
+    ->select('Channel', type: 'channel', options: [
+        'channel_types' => [Channel::TYPE_GUILD_TEXT],
+    ])
+```
+
 To add text between your inputs, use the `content` method. It also counts towards the limit of five.
 
 ### Values
