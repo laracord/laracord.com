@@ -47,7 +47,7 @@
       <div>
         <h3 class="text-gray-600 dark:text-white/70 font-semibold mb-4">Sponsors</h3>
         <p class="text-gray-500 dark:text-white/50 text-sm mb-4">
-          Support Laracord's development and help us build amazing tools for the Laravel community.
+          Support the development of Laracord by becoming a sponsor on GitHub.
         </p>
 
         <a

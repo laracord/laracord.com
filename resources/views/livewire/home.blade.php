@@ -228,7 +228,7 @@
           </h1>
 
           <p class="text-xl md:text-2xl text-white/80 mb-8 max-w-3xl mx-auto leading-relaxed font-medium">
-            Create powerful Discord bots with the power of Laravel and DiscordPHP.
+            A framework for building Discord bots with Laravel.
           </p>
         </div>
 
@@ -426,23 +426,23 @@
       <div class="max-w-7xl mx-auto relative z-10">
         <div class="text-center mb-20">
           <h2 class="text-5xl md:text-6xl font-bold text-white mb-8 tracking-tight">
-            Everything You Need to Build <span class="text-primary-500">Amazing Discord Bots</span>
+            A Complete Framework for Discord Bots
           </h2>
 
           <p class="text-xl md:text-2xl text-white/80 max-w-4xl mx-auto leading-relaxed font-medium">
-            Laracord combines the power of Laravel with Discord's rich API to create an unparalleled development experience for bot creators.
+            Laracord gives you commands, events, and tasks for Discord, along with everything you already use in Laravel.
           </p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           @foreach ([
-            ['icon' => 'terminal', 'title' => 'Powered by Laravel', 'description' => 'Built directly on Laravel 13 with full access to features like Eloquent, caching, queues, and validation.'],
-            ['icon' => 'puzzle', 'title' => 'Plugin Ecosystem', 'description' => 'Extensible plugin system allows for reusable components and a growing ecosystem of Discord bot functionality.'],
-            ['icon' => 'search', 'title' => 'Auto-Discovery', 'description' => 'Automatic discovery of commands, slash commands, events, and tasks from your app directories with zero configuration.'],
-            ['icon' => 'layers', 'title' => 'Command Middleware', 'description' => 'Global and individual command middleware for rate limiting, authentication, and custom logic processing.'],
-            ['icon' => 'server', 'title' => 'HTTP Server', 'description' => 'Optional HTTP server with native Laravel routing and Livewire support for web dashboards and webhooks.'],
-            ['icon' => 'monitor', 'title' => 'Interactive Console', 'description' => 'Beautiful console with custom prompts, colorful logging, and real-time bot interaction during development.'],
+            ['icon' => 'terminal', 'title' => 'Powered by Laravel', 'description' => 'Use Eloquent, queues, validation, and the rest of Laravel 13 in every part of your bot.'],
+            ['icon' => 'puzzle', 'title' => 'Plugins', 'description' => 'Share commands, events, and other features between your bots.'],
+            ['icon' => 'search', 'title' => 'Auto-Discovery', 'description' => 'Commands, events, and tasks are found automatically, so there is nothing to register.'],
+            ['icon' => 'layers', 'title' => 'Command Middleware', 'description' => 'Run code before a command is handled or prevent it from being used.'],
+            ['icon' => 'server', 'title' => 'HTTP Server', 'description' => 'Serve web pages and APIs from your bot using Laravel routes and Livewire.'],
+            ['icon' => 'monitor', 'title' => 'Interactive Console', 'description' => 'Check the status of your bot, reconnect it, or run your own prompts from the terminal.'],
             ['icon' => 'clock', 'title' => 'Background Tasks', 'description' => 'Run tasks in the background to post updates, send reminders, or change the status of your bot.'],
-            ['icon' => 'shield-check', 'title' => 'Error Handling', 'description' => 'Laravel-native exception handling with Collision for beautiful error rendering and comprehensive logging.']
+            ['icon' => 'shield-check', 'title' => 'Error Handling', 'description' => 'When something goes wrong, the error is logged and your bot keeps running.']
           ] as $feature)
             <div class="flex flex-col gap-6 border py-6 shadow-sm bg-[#1a1a1a]/70 backdrop-blur-sm border-[#333333] hover:border-primary-500/60 hover:shadow-[0_0_30px_rgba(229,57,43,0.2)] hover:bg-[#1a1a1a]/90 transition-all duration-500 group rounded-xl overflow-hidden transform hover:scale-[1.02]">
               <div class="p-6">
@@ -473,11 +473,11 @@
       <div class="max-w-7xl mx-auto relative">
         <div class="text-center mb-16">
           <h2 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary-400 via-primary-500 to-primary-500/80 bg-clip-text text-transparent mb-6">
-            Where Laravel Patterns Power Discord Bots
+            Written Like the Rest of Laravel
           </h2>
 
           <p class="text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
-            Use Laravel's expressive syntax and familiar project structure to build Discord bots.
+            Commands, events, and tasks are simple classes that live in your app directory.
           </p>
         </div>
 
@@ -642,11 +642,11 @@
       <div class="max-w-6xl mx-auto relative z-10">
         <div class="text-center mb-16">
           <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
-            A Solid Foundation for Your <span class="text-primary-500">Next Discord Bot</span>
+            Built on Open Source
           </h2>
 
           <p class="text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
-            Laracord provides a robust and developer-friendly base for crafting sophisticated Discord bots, leveraging proven PHP technologies.
+            Laracord would not be possible without these projects.
           </p>
         </div>
 
@@ -661,13 +661,13 @@
             [
               'icon' => 'server',
               'title' => 'DiscordPHP',
-              'description' => 'Powerful PHP library for Discord API integration.',
+              'description' => 'The library that connects your bot to Discord.',
               'link' => 'https://github.com/discord-php/DiscordPHP',
             ],
             [
               'icon' => 'cpu',
               'title' => 'ReactPHP',
-              'description' => 'Asynchronous event-driven programming for real-time bots.',
+              'description' => 'The event loop that keeps your bot running.',
               'link' => 'https://reactphp.org',
             ],
           ] as $item)
@@ -694,7 +694,7 @@
 
         <div class="text-center mt-12">
           <p class="text-white/80">
-            <span>Want to see what makes Laracord special?</span>
+            <span>Laracord is open source, too.</span>
             <a
               href="https://github.com/laracord/framework"
               target="_blank"
@@ -718,19 +718,19 @@
       <div class="max-w-6xl mx-auto relative z-10">
         <div class="text-center mb-16">
           <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
-            Get Started with <span class="text-primary-500">Laracord</span> in Seconds
+            Create Your First Bot
           </h2>
 
           <p class="text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
-            Download Laracord, configure your Discord token, and boot your bot.
+            All you need is PHP 8.3 or greater, Composer, and a bot token from Discord.
           </p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-8">
           @foreach ([
-            ['icon' => 'terminal', 'title' => 'Install Laracord', 'description' => 'Get started with a single Composer command.', 'command' => 'composer create-project laracord/laracord my-bot'],
+            ['icon' => 'terminal', 'title' => 'Install Laracord', 'description' => 'Create a new project using Composer.', 'command' => 'composer create-project laracord/laracord my-bot'],
             ['icon' => 'settings', 'title' => 'Configure Your Bot', 'description' => 'Add your Discord bot token to the .env file.', 'command' => 'DISCORD_TOKEN=<token>'],
-            ['icon' => 'rocket', 'title' => 'Launch Your Bot', 'description' => 'Launch your bot and begin interacting with Discord in real time.', 'command' => 'php laracord']
+            ['icon' => 'rocket', 'title' => 'Start Your Bot', 'description' => 'Run your bot and invite it to your server.', 'command' => 'php laracord']
           ] as $i => $step)
             <div class="relative group/step" x-data="{ copied: false }">
               <div
@@ -797,7 +797,7 @@
             wire:navigate
             class="bg-gradient-to-r from-primary-500 to-primary-500/80 text-white px-8 py-4 rounded-lg font-semibold hover:from-primary-500/90 hover:to-primary-500/70 hover:shadow-[0_0_25px_rgba(229,57,43,0.4)] hover:scale-105 transition-all duration-300 group inline-flex items-center mx-auto"
           >
-            <span>Start Building Now</span>
+            <span>Read the Documentation</span>
             <x-lucide-arrow-right class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
           </a>
         </div>
@@ -813,11 +813,11 @@
       <div class="max-w-4xl mx-auto relative z-10">
         <div class="text-center mb-16">
           <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
-            Frequently Asked Questions About <span class="text-primary-500">Laracord</span>
+            Frequently Asked Questions
           </h2>
 
           <p class="text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
-            Everything you need to know about building Discord bots with Laravel and Laracord.
+            If your question is not answered here, feel free to ask us on Discord.
           </p>
         </div>
 
@@ -889,11 +889,11 @@
     <section class="py-24 px-4 bg-[#111111]/50">
       <div class="max-w-4xl mx-auto text-center">
         <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
-          Ready to Build Something <span class="text-primary-500">Amazing?</span>
+          Start Building Your Bot
         </h2>
 
         <p class="text-xl text-white/80 mb-12 max-w-2xl mx-auto leading-relaxed">
-          Join a growing community of developers building modern Discord bots powered by Laracord.
+          The installation guide will walk you through creating your first bot.
         </p>
 
         <div class="flex flex-col sm:flex-row gap-6 justify-center">
@@ -902,7 +902,7 @@
             href="{{ route('docs') }}"
             class="inline-flex items-center justify-center gap-2 text-lg font-semibold bg-primary-500 hover:bg-primary-600 text-white px-8 py-4 rounded-lg transition-colors"
           >
-            Get Started Now
+            Get Started
             <x-lucide-arrow-right class="w-5 h-5" />
           </a>
 
