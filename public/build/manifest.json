@@ -1,8 +1,17 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-CNqdatBF.css",
+    "file": "assets/app--O0hEi7P.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
     "src": "resources/css/app.css",
-    "isEntry": true
+    "isEntry": true,
+    "assets": [
+      "assets/inter-v13-latin-500-kWhwEdDH.woff2",
+      "assets/inter-v13-latin-700-C2zfFY7I.woff2",
+      "assets/inter-v13-latin-regular-BT1H-PT_.woff2"
+    ]
   },
   "resources/fonts/inter-v13-latin-500.woff2": {
     "file": "assets/inter-v13-latin-500-kWhwEdDH.woff2",
@@ -17,7 +26,7 @@
     "src": "resources/fonts/inter-v13-latin-regular.woff2"
   },
   "resources/js/app.js": {
-    "file": "assets/app-CQccb7Pl.js",
+    "file": "assets/app-J_MnnGvn.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
