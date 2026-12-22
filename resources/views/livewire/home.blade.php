@@ -212,6 +212,16 @@
       <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/80 via-transparent to-[#0a0a0a]/40"></div>
 
       <div class="relative z-10 max-w-6xl mx-auto text-center">
+        <a
+          href="{{ route('docs.show', ['version' => '3.x', 'page' => 'whats-new']) }}"
+          wire:navigate
+          class="group inline-flex items-center gap-2 mb-6 py-1 pl-1 pr-3 text-sm text-white/80 hover:text-white bg-[#1a1a1a]/80 backdrop-blur-sm border border-[#333333] hover:border-primary-500/50 rounded-full transition-colors"
+        >
+          <span class="px-2.5 py-0.5 text-xs font-medium text-primary-400 bg-primary-500/15 rounded-full">New</span>
+          Laracord 3 is now available
+          <x-lucide-arrow-right class="w-4 h-4 text-white/50 transition-transform group-hover:translate-x-0.5" />
+        </a>
+
         <div class="mb-8">
           <h1 class="text-6xl md:text-8xl font-bold text-white mb-4 tracking-tight">
             Lara<span class="bg-gradient-to-r from-primary-500 to-primary-400 bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(229,57,43,0.5)] animate-pulse-glow">cord</span>
