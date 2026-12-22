@@ -11,8 +11,7 @@ Laracord comes with full support for application commands (slash commands) out o
 
 This includes automatically syncing changes you make to your command as well as re-registering it in the event that you bind it to a specific guild.
 
-> #### Note
->
+> [!NOTE]
 > **Do not** attempt to use Laracord on the same bot token as an existing bot with application commands. Laracord will **sync/cache slash commands** on boot and will **remove** any commands that are not registered with Laracord.
 
 ## Creating Slash Commands
@@ -191,8 +190,7 @@ $values = $this->value();
 
 When asking for input from commands like the channel `id` above for `/ticket set channel <id>`, Laracord allows you to easily provide autocomplete results to assist the user.
 
-> #### Note
->
+> [!NOTE]
 > Autocomplete choices may only contain up to 25 items at a time and will automatically be limited.
 
 How you can approach this is rather flexible and any command/subcommand can be targeted using dot-notation.

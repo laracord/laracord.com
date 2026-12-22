@@ -15,7 +15,7 @@ Hooks allow you to run code at specific points, such as when your bot has starte
 
 To register a hook, use the `registerHook` method in your `BotServiceProvider`. For example, you may set your bot's activity once it is connected to Discord:
 
-```php
+```php title=app/Providers/BotServiceProvider.php
 use Discord\Parts\User\Activity;
 use Laracord\Bot\Hook;
 use Laracord\Laracord;

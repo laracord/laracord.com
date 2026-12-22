@@ -21,7 +21,7 @@ php laracord make:task UpdateStatus
 
 The task will be placed in your bot's `app/Tasks` directory, where it is registered automatically. For example, the following task shows how many servers your bot is in and is updated every five minutes:
 
-```php
+```php title=app/Tasks/UpdateStatus.php
 <?php
 
 namespace App\Tasks;

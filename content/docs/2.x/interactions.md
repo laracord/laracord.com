@@ -99,8 +99,7 @@ $this
     ->show($interaction);
 ```
 
-> #### Tip
->
+> [!TIP]
 > If you need to show a modal outside of a command, you can use the `HasModal` trait but it will still require an `$interaction`.
 
 In the example above, once the modal is submitted, we will be passing the `$interaction` instance and modal `$components` to our `createTicket()` method. From there, we will handle the data and then acknowledge the response.

@@ -11,8 +11,7 @@ group: 'Advanced'
 
 While your bot is running, you may type a prompt in your terminal to control it. For anything that does not need your bot to be running, you may create a [console command](#content-console-commands).
 
-> #### Note
->
+> [!NOTE]
 > Windows does not support typing prompts. To use them, run your bot using [WSL](https://learn.microsoft.com/windows/wsl).
 
 ## Available Prompts
@@ -38,7 +37,7 @@ php laracord make:prompt SayPrompt
 
 The prompt will be placed in your bot's `app/Console/Prompts` directory. Prompts are Laravel [console commands](https://laravel.com/docs/artisan#writing-commands), so they may have arguments and options. For example, the following prompt sends a message to a channel:
 
-```php
+```php title=app/Console/Prompts/SayPrompt.php
 <?php
 
 namespace App\Console\Prompts;
@@ -78,7 +77,7 @@ class SayPrompt extends Prompt
 
 Then, register it in your `BotServiceProvider`:
 
-```php
+```php title=app/Providers/BotServiceProvider.php
 use App\Console\Prompts\SayPrompt;
 
 return $bot
@@ -103,7 +102,7 @@ php laracord make:console-command ResetCoins
 
 The command will be placed in your bot's `app/Console/Commands` directory:
 
-```php
+```php title=app/Console/Commands/ResetCoins.php
 <?php
 
 namespace App\Console\Commands;

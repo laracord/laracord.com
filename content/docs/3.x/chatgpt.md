@@ -21,7 +21,7 @@ composer require laravel/ai
 
 OpenAI is used by default. Create an [API key](https://platform.openai.com/api-keys) and add it to your bot's `.env` file:
 
-```ini
+```ini title=.env
 OPENAI_API_KEY=your-api-key
 ```
 
@@ -41,7 +41,7 @@ php laracord make:agent ChatBot
 
 The agent will be placed in your bot's `app/Ai/Agents` directory. This example only needs its instructions:
 
-```php
+```php title=app/Ai/Agents/ChatBot.php
 <?php
 
 namespace App\Ai\Agents;
@@ -73,7 +73,7 @@ php laracord make:command ChatCommand
 
 The command sends the message to the agent along with the last 20 messages of the channel's conversation. The conversation is forgotten once nobody has used the command for five minutes:
 
-```php
+```php title=app/Commands/ChatCommand.php
 <?php
 
 namespace App\Commands;

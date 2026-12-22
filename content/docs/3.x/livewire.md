@@ -43,7 +43,7 @@ php laracord make:livewire SendMessage --class
 
 This creates a class and a view. Add the following code to the class, which is located at `app/Livewire/SendMessage.php`, and replace the ID with the ID of your server:
 
-```php
+```php title=app/Livewire/SendMessage.php
 <?php
 
 namespace App\Livewire;
@@ -106,7 +106,7 @@ The `HasLaracord` trait provides the same `message`, `discord`, `bot`, and `logg
 
 Next, add the form to the view, which is located at `resources/views/livewire/send-message.blade.php`:
 
-```blade
+```blade title=resources/views/livewire/send-message.blade.php
 <form wire:submit="send" class="mx-auto grid max-w-xl gap-4 p-8">
     <h1 class="text-2xl font-bold">Send a Message</h1>
 
@@ -145,7 +145,7 @@ Next, add the form to the view, which is located at `resources/views/livewire/se
 
 Finally, add a route for the component to your `BotServiceProvider`. The `admin` middleware requires your admins to log in using Discord, so you should set up [authentication](/docs/3.x/authentication) first:
 
-```php
+```php title=app/Providers/BotServiceProvider.php
 use App\Livewire\SendMessage;
 use Illuminate\Routing\Router;
 

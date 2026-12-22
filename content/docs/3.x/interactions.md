@@ -64,7 +64,7 @@ $interaction
 
 Interaction routes determine what happens when a button or select menu is used. They are defined in the `interactions` method of your commands, slash commands, and context menus:
 
-```php
+```php title=app/Commands/PizzaCommand.php
 <?php
 
 namespace App\Commands;
@@ -121,8 +121,7 @@ class PizzaCommand extends Command
 
 Routes keep working after your bot is restarted, even for messages that were sent before.
 
-> #### Note
->
+> [!NOTE]
 > Anyone who is able to see a button may click it. If a button is meant for a specific user, compare the ID of `$interaction->user` before doing anything.
 
 ### Route Parameters
@@ -141,8 +140,7 @@ Then, define the parameter in your route. Parameters that end with a question ma
 'list:{page?}' => fn (Interaction $interaction, int $page = 1) => $this->list($page),
 ```
 
-> #### Note
->
+> [!NOTE]
 > Discord limits the name of a route to 100 characters, including its parameters and the name of the command.
 
 ### Select Menus
@@ -191,8 +189,7 @@ $this
     ->show($interaction);
 ```
 
-> #### Warning
->
+> [!WARNING]
 > A modal must be the first response to an interaction. It cannot be shown after replying to or acknowledging it.
 
 ### Inputs

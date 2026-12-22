@@ -15,7 +15,7 @@ Plugins allow you to share commands, events, and other features between your bot
 
 A plugin is a class with a `register` method. It has access to everything you may use in your `BotServiceProvider`:
 
-```php
+```php title=src/WelcomePlugin.php
 <?php
 
 namespace Acme\Welcome;
@@ -47,7 +47,7 @@ class WelcomePlugin implements Plugin
 
 To access the plugin from one of its classes, use the `getPlugin` method:
 
-```php
+```php title=src/WelcomeMember.php
 <?php
 
 namespace Acme\Welcome;
@@ -83,7 +83,7 @@ class WelcomeMember extends Event
 
 To use a plugin, register it in your `BotServiceProvider`:
 
-```php
+```php title=app/Providers/BotServiceProvider.php
 use Acme\Welcome\WelcomePlugin;
 
 return $bot->plugins([
@@ -95,7 +95,7 @@ return $bot->plugins([
 
 To share your plugin, publish it as a Composer package that requires Laracord:
 
-```json
+```json title=composer.json
 {
     "name": "acme/laracord-welcome",
     "description": "Welcome new members to your server.",

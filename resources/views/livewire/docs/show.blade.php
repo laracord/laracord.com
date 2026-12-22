@@ -292,7 +292,7 @@
               </div>
             </div>
 
-            <div id="content" x-data="codeBlocks()" x-init="addCopyButtons()" class="prose max-w-none
+            <div id="content" class="prose max-w-none
               prose-headings:text-gray-900 dark:prose-headings:text-white prose-headings:font-semibold
               prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
               prose-h3:text-lg prose-h3:mt-8 prose-h3:mb-3
@@ -360,35 +360,6 @@
 
   @pushOnce('scripts')
     <script>
-      function codeBlocks() {
-        return {
-          addCopyButtons() {
-            if (!navigator.clipboard) return;
-
-            this.$el.querySelectorAll('pre').forEach((pre) => {
-              const wrapper = document.createElement('div');
-              const button = document.createElement('button');
-
-              wrapper.className = 'code-block';
-
-              button.type = 'button';
-              button.textContent = 'Copy';
-
-              button.addEventListener('click', async () => {
-                await navigator.clipboard.writeText(pre.textContent);
-
-                button.textContent = 'Copied';
-
-                setTimeout(() => (button.textContent = 'Copy'), 2000);
-              });
-
-              pre.replaceWith(wrapper);
-              wrapper.append(pre, button);
-            });
-          },
-        }
-      }
-
       function tableOfContents() {
         return {
           headings: [],

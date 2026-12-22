@@ -21,7 +21,7 @@ php laracord make:menu ReportMenu
 
 The context menu will be placed in your bot's `app/Menus` directory, where it is registered automatically:
 
-```php
+```php title=app/Menus/ReportMenu.php
 <?php
 
 namespace App\Menus;

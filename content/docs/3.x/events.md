@@ -25,7 +25,7 @@ You will be asked which Discord event to listen for:
 
 The event will be placed in your bot's `app/Events` directory, where it is registered automatically. The `handle` method already includes the parameters of the event you selected:
 
-```php
+```php title=app/Events/WelcomeMember.php
 <?php
 
 namespace App\Events;
@@ -58,8 +58,7 @@ class WelcomeMember extends Event
 
 You may find a description of every event in the [DiscordPHP documentation](https://discord-php.github.io/DiscordPHP/#events).
 
-> #### Note
->
+> [!NOTE]
 > Your bot only receives the events that are included in its [intents](/docs/3.x/configuration#content-intents).
 
 ### Message Events

@@ -2,14 +2,12 @@
 
 namespace App\Models;
 
+use App\Markdown\DocsExtension;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Str;
 use League\CommonMark\Extension\HeadingPermalink\HeadingPermalinkExtension;
 use Orbit\Concerns\Orbital;
-use Phiki\Adapters\CommonMark\PhikiExtension;
-use Phiki\Phiki;
-use Phiki\Theme\Theme;
 
 class Docs extends Model
 {
@@ -69,7 +67,7 @@ class Docs extends Model
             ],
         ], [
             new HeadingPermalinkExtension,
-            new PhikiExtension(Theme::GithubDark, app(Phiki::class)),
+            new DocsExtension,
         ]);
     }
 

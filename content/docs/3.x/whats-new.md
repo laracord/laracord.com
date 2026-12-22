@@ -21,7 +21,7 @@ Laracord 3 requires PHP 8.3 or greater.
 
 The `Bot` class has been replaced by the `bot` method of your application's `BotServiceProvider`. Commands, plugins, hooks, routes, and middleware are all registered using the same fluent methods:
 
-```php
+```php title=app/Providers/BotServiceProvider.php
 /**
  * Configure the bot instance.
  */

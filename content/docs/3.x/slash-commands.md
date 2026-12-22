@@ -13,8 +13,7 @@ Slash commands are suggested by Discord when a user types `/` in a server that y
 
 When your bot boots, its slash commands are created, updated, and deleted on Discord to match the ones in your code.
 
-> #### Warning
->
+> [!WARNING]
 > Slash commands that were not created by your bot's code are deleted. You should never start Laracord using the token of another bot that has slash commands.
 
 ## Generating Slash Commands
@@ -27,7 +26,7 @@ php laracord make:slash-command RollCommand
 
 The command will be placed in your bot's `app/SlashCommands` directory, where it is registered automatically:
 
-```php
+```php title=app/SlashCommands/RollCommand.php
 <?php
 
 namespace App\SlashCommands;
@@ -193,7 +192,7 @@ php laracord make:slash-command OpenTicket --subcommand --command=open
 
 A subcommand has its own options and is handled the same way as a slash command:
 
-```php
+```php title=app/SlashCommands/OpenTicket.php
 <?php
 
 namespace App\SlashCommands;
@@ -246,7 +245,7 @@ class OpenTicket extends Subcommand
 
 Then, add it to the `subcommands` property of a slash command. The slash command does not need any options or a `handle` method:
 
-```php
+```php title=app/SlashCommands/TicketCommand.php
 /**
  * The subcommands of the command.
  *
@@ -353,7 +352,7 @@ public function authorize(Interaction $interaction): bool
 
 When a user is not allowed to use a slash command, they are told that they do not have permission. To give them a specific reason, return a [response](/docs/3.x/commands#content-authorization) from the `authorize` method. You may change the default response in the `bot` method of your `BotServiceProvider`:
 
-```php
+```php title=app/Providers/BotServiceProvider.php
 use Discord\Parts\Interactions\Interaction;
 use Laracord\Commands\SlashCommand;
 

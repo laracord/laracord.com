@@ -23,7 +23,7 @@ php laracord make:command RollCommand
 
 The command will be placed in your bot's `app/Commands` directory, where it is registered automatically:
 
-```php
+```php title=app/Commands/RollCommand.php
 <?php
 
 namespace App\Commands;
@@ -225,7 +225,7 @@ protected $hidden = true;
 
 The title and message of the list may be changed in the `bot` method of your `BotServiceProvider`:
 
-```php
+```php title=app/Providers/BotServiceProvider.php
 use Laracord\Commands\HelpCommand;
 
 HelpCommand::setTitle('Commands');

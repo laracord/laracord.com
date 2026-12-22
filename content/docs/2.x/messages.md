@@ -292,8 +292,7 @@ $this
 
 When using a custom emoji from a server your bot is in, you will have to pass the emoji along with it's internal ID.
 
-> #### Tip
->
+> [!TIP]
 > An easy way to obtain this as a string is to escape the emoji in a Discord chat message.
 > `\:laracord:` would return `<:laracord:1204740745286656050>` containing the string needed.
 
@@ -322,8 +321,7 @@ $this
 
 In the example above, we respond to the interaction as well as set `ephemeral` to `true` to ensure the button can only be interacted with a single time.
 
-> #### Note
->
+> [!NOTE]
 > It is recommended to handle button interactions in commands using Laracord's interaction router. See the [interaction routing](/docs/interactions#content-interaction-routing) documentation to learn more.
 
 When working with buttons that resolve interactions, you also have the option of changing the [button style](https://discord.com/developers/docs/interactions/message-components#button-object-button-styles).

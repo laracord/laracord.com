@@ -15,7 +15,7 @@ If your bot has a website, such as a dashboard, your users may log in to it usin
 
 Open your application in the [Discord Developer Portal](https://discord.com/developers/applications) and go to its **OAuth2** page. Copy the client secret to your bot's `.env` file:
 
-```ini
+```ini title=.env
 DISCORD_CLIENT_SECRET=your-client-secret
 ```
 
@@ -31,7 +31,7 @@ The address must match the one you use in your browser. If your bot also has a [
 
 To allow users to log in, call the `withLogin` method in your `BotServiceProvider`. Users are sent to the `redirect` path once they have logged in:
 
-```php
+```php title=app/Providers/BotServiceProvider.php
 return $bot
     ->withLogin(redirect: '/dashboard');
 ```

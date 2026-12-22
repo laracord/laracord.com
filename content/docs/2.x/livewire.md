@@ -11,8 +11,7 @@ Laracord's [HTTP server](/docs/http-server) while implementing Laravel's routing
 
 While Laracord has not been thoroughly tested with everything Livewire has to offer, it has been tested with basic full page components and can be a very quick and powerful way to create a basic web interface to interact with your bot instance in real-time without Javascript.
 
-> #### Note
->
+> [!NOTE]
 > While this provides a great way to easily manage a personal bot, it is **strongly discouraged** to use the Laracord HTTP server to host any kind of user-facing application.
 
 In this example, we will install Livewire and create a simple **message component** that is capable of showing every user visible to the bot in a select dropdown and firing off a message using the bot instance when clicking send.
@@ -105,8 +104,7 @@ class Bot extends Laracord
 }
 ```
 
-> #### Note
->
+> [!NOTE]
 > It is strongly recommended to put routes behind the **auth** middleware if the bot is publicly accessible. See [HTTP Server Security](/docs/http-server#content-security) to learn more.
 
 ### Creating the Component
@@ -192,8 +190,7 @@ class Message extends Component
 }
 ```
 
-> #### Note
->
+> [!NOTE]
 > Thanks to the `WithLaracord` trait, the methods we are used to using when writing commands are available in the Livewire component such as **bot()**, **discord()**, **console()**, and **message()**.
 
 Let's break down the above component. To start, we create our properties:

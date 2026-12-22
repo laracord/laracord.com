@@ -45,7 +45,7 @@ php my-bot --version
 
 Copy the build to your server and create a `.env` file next to it. Your server must be running PHP 8.3 or greater:
 
-```ini
+```ini title=.env
 APP_NAME="My Bot"
 APP_ENV=production
 APP_KEY=base64:...
@@ -67,7 +67,7 @@ You may also use the build to run console commands, such as `php my-bot bot:admi
 
 Your bot should be started when your server boots and restarted if it ever exits. On Linux, you may use [Supervisor](http://supervisord.org) to do this. The following configuration is typically stored at `/etc/supervisor/conf.d/my-bot.conf`:
 
-```ini
+```ini title=/etc/supervisor/conf.d/my-bot.conf
 [program:my-bot]
 command=php /home/bot/my-bot
 directory=/home/bot

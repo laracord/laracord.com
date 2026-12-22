@@ -9,8 +9,7 @@ group: 'Digging Deeper'
 
 Laracord has full support for Laravel's ORM [Eloquent](https://laravel.com/docs/11.x/eloquent) and utilizes it out of the box for the `User` model alongside SQLite.
 
-> #### Note
->
+> [!NOTE]
 > For extensive documentation on Eloquent, we highly suggest taking a look at the [Laravel documentation](https://laravel.com/docs/11.x/eloquent).
 
 ## Using MySQL

@@ -25,7 +25,7 @@ The library is placed in the `.cache` directory. Since it is different for each 
 
 Finally, set the `disableVoiceClient` option in your `config/discord.php` file to `false`:
 
-```php
+```php title=config/discord.php
 'options' => [
     // ...
     'disableVoiceClient' => false,
@@ -38,7 +38,7 @@ To join a voice channel, use the `joinVoiceChannel` method. Once your bot has jo
 
 For example, the following command joins the user's voice channel, plays a sound, and leaves:
 
-```php
+```php title=app/Commands/AirhornCommand.php
 <?php
 
 namespace App\Commands;

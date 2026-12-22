@@ -17,7 +17,7 @@ By default, your bot uses a SQLite database. It is created the first time you st
 
 To use MySQL instead, add its credentials to your bot's `.env` file:
 
-```ini
+```ini title=.env
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_DATABASE=laracord
@@ -76,8 +76,7 @@ php laracord migrate
 php laracord bot:boot --no-migrate
 ```
 
-> #### Note
->
+> [!NOTE]
 > Discord IDs are too large for a regular integer column. You should store them as a string.
 
 ## The User Model
@@ -86,7 +85,7 @@ Your bot includes a `User` model that stores the Discord ID and username of a us
 
 For example, the following command gives coins to the user who sent it:
 
-```php
+```php title=app/Commands/WorkCommand.php
 <?php
 
 namespace App\Commands;

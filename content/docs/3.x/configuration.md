@@ -37,7 +37,7 @@ Your `.env` file should not be committed to source control.
 
 The `bot` method of the `App\Providers\BotServiceProvider` class is called when your bot is created and allows you to configure it:
 
-```php
+```php title=app/Providers/BotServiceProvider.php
 /**
  * Configure the bot instance.
  */

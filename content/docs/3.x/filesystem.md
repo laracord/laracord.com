@@ -68,8 +68,7 @@ use Illuminate\Support\Facades\File;
 $questions = File::json(resource_path('questions.json'));
 ```
 
-> #### Note
->
+> [!NOTE]
 > Once your bot is [built](/docs/3.x/deployment), the files in your project can no longer be changed. Anything that your bot writes to should be in its storage.
 
 ## Configuration

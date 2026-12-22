@@ -15,7 +15,7 @@ Your bot includes its own HTTP server, which allows you to add a dashboard, an A
 
 The server is started on port `8080` once your bot has at least one route. You may change its address using the `HTTP_SERVER` variable in your bot's `.env` file:
 
-```ini
+```ini title=.env
 HTTP_SERVER=127.0.0.1:3000
 ```
 
@@ -25,7 +25,7 @@ If you only provide a port, such as `:3000`, the server is available to anyone w
 
 The server does not support HTTPS. To make it available to the public, you should place a web server such as [Nginx](https://nginx.org) or [Caddy](https://caddyserver.com) in front of it. Then, trust its headers in your `BotServiceProvider` so that Laravel generates the correct links:
 
-```php
+```php title=app/Providers/BotServiceProvider.php
 ->withMiddleware(function (Middleware $middleware) {
     $middleware->trustProxies(at: '127.0.0.1');
 })
@@ -35,7 +35,7 @@ The server does not support HTTPS. To make it available to the public, you shoul
 
 You may register your routes using the `withRoutes` method of your `BotServiceProvider`:
 
-```php
+```php title=app/Providers/BotServiceProvider.php
 use App\Http\Controllers\StatsController;
 use Illuminate\Routing\Router;
 
@@ -66,7 +66,7 @@ php laracord make:controller StatsController --invokable
 
 Inside of your controllers, you may access your bot using the `Laracord` facade:
 
-```php
+```php title=app/Http/Controllers/StatsController.php
 <?php
 
 namespace App\Http\Controllers;
@@ -150,7 +150,7 @@ $router
 
 You may configure the middleware of your routes using the `withMiddleware` method of your `BotServiceProvider`. It works the same way as it does in [any Laravel application](https://laravel.com/docs/middleware):
 
-```php
+```php title=app/Providers/BotServiceProvider.php
 use App\Http\Middleware\LogRequests;
 use Illuminate\Foundation\Configuration\Middleware;
 

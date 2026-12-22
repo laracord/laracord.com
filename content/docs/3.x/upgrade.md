@@ -42,7 +42,7 @@ _High impact_
 
 Laracord 3 requires PHP 8.3 or greater. You should update the following dependencies in your bot's `composer.json` file:
 
-```json
+```json title=composer.json
 "require": {
     "php": "^8.3",
     "laracord/framework": "^3.0"
@@ -57,7 +57,7 @@ Laracord 3 requires PHP 8.3 or greater. You should update the following dependen
 
 Then, replace the `scripts` section. This allows Laravel to discover the packages you install:
 
-```json
+```json title=composer.json
 "scripts": {
     "test": "@php laracord test",
     "post-autoload-dump": [
@@ -83,7 +83,7 @@ Laracord no longer uses Laravel Zero, so the files that start your bot have chan
 
 First, replace your `laracord` file with [the latest version](https://github.com/laracord/laracord/blob/main/laracord). Then, replace the contents of your `bootstrap/app.php` file:
 
-```php
+```php title=bootstrap/app.php
 <?php
 
 use App\Providers\BotServiceProvider;
@@ -106,7 +106,7 @@ _High impact_
 
 The `app/Bot.php` file has been replaced by the `bot` method of your bot's service provider. Replace the contents of `app/Providers/BotServiceProvider.php` with the following:
 
-```php
+```php title=app/Providers/BotServiceProvider.php
 <?php
 
 namespace App\Providers;
@@ -158,7 +158,7 @@ composer update
 
 Finally, Laravel uses an application key to encrypt cookies and other sensitive values. Add an empty `APP_KEY` variable to your bot's `.env` file:
 
-```ini
+```ini title=.env
 APP_KEY=
 ```
 
@@ -174,7 +174,7 @@ _High impact_
 
 The `description`, `commands`, `menus`, `services`, and `events` options have been removed from the `config/discord.php` file. The classes in your bot's `app` directory are still discovered automatically. Any other classes should be registered in your `BotServiceProvider`:
 
-```php
+```php title=app/Providers/BotServiceProvider.php
 return $bot
     ->registerCommands([
         HelpCommand::class,
@@ -306,7 +306,7 @@ Route::get('/stats', StatsController::class)
 
 Routes in the `api` middleware group still require a token. However, the owner of the token is now retrieved using the `$request->user()` method instead of `$request->user`, and the group no longer limits the number of requests. To restore the limit of 60 requests per minute, call the `throttleApi` method in your `BotServiceProvider`:
 
-```php
+```php title=app/Providers/BotServiceProvider.php
 ->withMiddleware(function (Middleware $middleware) {
     $middleware->throttleApi();
 })

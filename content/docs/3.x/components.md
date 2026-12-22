@@ -30,8 +30,7 @@ $this
 
 Components are shown in the order that you add them.
 
-> #### Warning
->
+> [!WARNING]
 > A message that uses components cannot contain an embed, a body, a poll, or stickers.
 
 ## Containers

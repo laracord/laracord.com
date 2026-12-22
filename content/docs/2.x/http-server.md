@@ -9,8 +9,7 @@ group: Usage
 
 Laracord provides an optional [reactphp/http](https://github.com/reactphp/http) server with Laravel routing support out of the box. This can be useful for creating webhooks and/or an API to interact with your bot.
 
-> #### Note
->
+> [!NOTE]
 > Please refer to the [Security](#content-security) section for generating an API token.
 
 ## Configuration
@@ -160,8 +159,7 @@ public function prependMiddleware(): array
 
 It is suggested that all web routes utilize the `auth` middleware if made public. This will require you pass an API token through the `token` query parameter or through the `Authorization` header as a `Bearer` token.
 
-> #### NOTE
->
+> [!NOTE]
 > The `auth` middleware is used by default when using the `api` group.
 
 Generating an API token for use with the `auth` middleware can be done through the `laracord` binary by passing the user ID of the Discord user who it should be assigned to:

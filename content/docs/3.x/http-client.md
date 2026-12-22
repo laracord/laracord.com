@@ -15,7 +15,7 @@ Your bot may communicate with other services using [Laravel's HTTP client](https
 
 To send a request, use the `Http` facade. For example, the following command replies with a random cat fact:
 
-```php
+```php title=app/Commands/CatFactCommand.php
 <?php
 
 namespace App\Commands;
@@ -56,8 +56,7 @@ class CatFactCommand extends Command
 
 Your bot continues to respond to everyone else while it waits for the response.
 
-> #### Note
->
+> [!NOTE]
 > When sending a request in response to an interaction, you should [delay your response](/docs/3.x/interactions#content-delayed-responses).
 
 ### Sending Data

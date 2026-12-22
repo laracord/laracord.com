@@ -46,12 +46,11 @@ Once you have created your application, open its **Bot** page and enable the fol
 
 Then, click **Reset Token** on the same page and copy the token to your bot's `.env` file:
 
-```ini
+```ini title=.env
 DISCORD_TOKEN=your-token
 ```
 
-> #### Warning
->
+> [!WARNING]
 > Anyone with your token is able to control your bot. Never share it or commit it to source control. If it is ever leaked, reset it in the Discord Developer Portal.
 
 ### Starting Your Bot
@@ -78,7 +77,7 @@ php laracord make:command HelloCommand
 
 Next, give the command a name and decide how it responds in the `app/Commands/HelloCommand.php` file:
 
-```php
+```php title=app/Commands/HelloCommand.php
 <?php
 
 namespace App\Commands;
@@ -138,7 +137,7 @@ To learn how to restrict a command to admins, check out the [commands documentat
 
 You may also add a bot to an existing Laravel 13 application. Laracord relies on a package that does not have a stable release yet, so you should first allow it in your application's `composer.json` file:
 
-```json
+```json title=composer.json
 "minimum-stability": "dev",
 "prefer-stable": true
 ```
@@ -151,7 +150,7 @@ composer require laracord/framework --with-all-dependencies
 
 Next, create a service provider at `app/Providers/BotServiceProvider.php`:
 
-```php
+```php title=app/Providers/BotServiceProvider.php
 <?php
 
 namespace App\Providers;

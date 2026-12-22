@@ -354,8 +354,7 @@ $this
     ->reply($message);
 ```
 
-> #### Warning
->
+> [!WARNING]
 > Closures stop working once your bot is restarted. You should use a route for any button that needs to last.
 
 ## Select Menus

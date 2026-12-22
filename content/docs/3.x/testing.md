@@ -11,7 +11,7 @@ group: 'Advanced'
 
 Laracord allows you to test your bot without a token or a server. Your tests use your bot like a member of your server would and then check how it responded. Nothing is ever sent to Discord:
 
-```php
+```php title=tests/Feature/PingCommandTest.php
 <?php
 
 namespace Tests\Feature;

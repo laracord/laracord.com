@@ -21,7 +21,7 @@ php laracord make:command-middleware EnsureIsBoosting
 
 The middleware will be placed in your bot's `app/Commands/Middleware` directory. For example, the following middleware only allows members who are boosting the server to use a command:
 
-```php
+```php title=app/Commands/Middleware/EnsureIsBoosting.php
 <?php
 
 namespace App\Commands\Middleware;
@@ -90,7 +90,7 @@ protected array $middleware = [
 
 To use middleware on every command and interaction, register it in your `BotServiceProvider`:
 
-```php
+```php title=app/Providers/BotServiceProvider.php
 return $bot->registerCommandMiddleware(EnsureIsBoosting::class);
 ```
 

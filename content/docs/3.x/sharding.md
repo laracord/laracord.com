@@ -29,14 +29,13 @@ php laracord --shards=4
 
 To always use shards, set the `DISCORD_SHARDS` variable in your bot's `.env` file instead:
 
-```ini
+```ini title=.env
 DISCORD_SHARDS=auto
 ```
 
 Discord limits how quickly shards may connect, so your bot will take longer to start.
 
-> #### Note
->
+> [!NOTE]
 > Shards are not supported on Windows. You may use [WSL](https://learn.microsoft.com/windows/wsl) instead.
 
 ### Restarting

@@ -28,23 +28,15 @@
     }
   }
 
-  .code-block {
-    @apply relative;
-
-    button {
-      @apply absolute top-2.5 right-2.5 rounded-md border border-white/10 bg-[#1f1f1f] px-2 py-1 text-xs font-medium text-white/60 opacity-0 transition hover:text-white focus-visible:opacity-100;
-    }
-
-    &:hover button {
-      @apply opacity-100;
-    }
-  }
-
   pre {
-    @apply my-4 overflow-x-auto rounded-lg border border-[#333333]/50 bg-[#121212]! px-4 py-3.5 text-[0.8125rem] leading-6 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent;
+    @apply my-0 overflow-x-auto rounded-none bg-transparent! px-4 py-3.5 text-[0.8125rem] leading-6 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent;
 
     code {
       @apply font-mono text-[0.8125rem] leading-6;
+
+      &:not(:has(.insert, .remove)) {
+        @apply inline-block pr-10;
+      }
     }
 
     .insert,
@@ -61,25 +53,28 @@
     }
   }
 
+  .code-block:has(.insert, .remove) .copy {
+    @apply bg-none;
+  }
+
   blockquote {
-    @apply my-5 rounded-md border-l-2 border-blue-500 bg-blue-50 px-4 py-3 text-sm font-normal not-italic text-gray-700 dark:bg-blue-500/10 dark:text-white/80;
+    @apply my-5 border-l-2 border-gray-200 pl-4 font-normal not-italic text-gray-600 dark:border-white/10 dark:text-white/60;
 
     quotes: none;
+  }
 
-    h4 {
-      @apply mt-0 mb-1 text-xs font-bold tracking-wide text-blue-600 uppercase dark:text-blue-400;
-    }
-
-    p {
+  .callout {
+    p,
+    ul {
       @apply my-0;
     }
 
-    p + p {
-      @apply mt-3;
+    > div > * + * {
+      @apply mt-1;
     }
 
-    .heading-permalink {
-      @apply hidden;
+    a {
+      @apply text-inherit underline decoration-current/30 underline-offset-3 hover:decoration-current;
     }
   }
 

@@ -57,8 +57,7 @@ $channel = $discord->getChannel('123456789012345678');
 $username = $discord->username;
 ```
 
-> #### Note
->
+> [!NOTE]
 > Console commands do not run in the same process as your bot, so they are not connected to Discord.
 
 ## Available Methods
