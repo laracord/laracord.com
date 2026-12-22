@@ -13,6 +13,20 @@ Plugins allow you to share commands, events, and other features between your bot
 
 ## Creating Plugins
 
+To get started, [create a new repository](https://github.com/new?template_owner=laracord&template_name=plugin-skeleton) using the [plugin skeleton](https://github.com/laracord/plugin-skeleton). Then, clone your repository and run the setup script:
+
+```shell
+git clone https://github.com/acme/laracord-welcome.git
+
+cd laracord-welcome
+
+php configure.php
+```
+
+The script asks for the name of your plugin and installs its dependencies. Your plugin includes an example command and test to help you get started.
+
+### The Plugin Class
+
 A plugin is a class with a `register` method. It has access to everything you may use in your `BotServiceProvider`:
 
 ```php title=src/WelcomePlugin.php
