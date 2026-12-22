@@ -9,7 +9,7 @@ class ReminderTask extends Task
     /**
      * The task interval.
      */
-    protected int $interval = 5;
+    protected int $interval = 3600;
 
     /**
      * Determine if the task handler should execute during boot.
@@ -22,7 +22,7 @@ class ReminderTask extends Task
     public function handle(): void
     {
         $this
-            ->message('Hello world!')
-            ->sendTo('453364472304762881');
+            ->message('Do not forget to drink some water!')
+            ->send('123456789012345678');
     }
 }

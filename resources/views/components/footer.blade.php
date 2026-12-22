@@ -5,7 +5,7 @@
         <h3 class="text-gray-600 dark:text-white/70 font-semibold mb-4">Resources</h3>
         <ul class="space-y-3 text-sm">
           @foreach ([
-            ['label' => 'Getting Started', 'href' => route('docs.show', ['version' => '2.x', 'page' => 'installation'])],
+            ['label' => 'Getting Started', 'href' => route('docs.show', ['version' => '3.x', 'page' => 'installation'])],
             ['label' => 'Documentation', 'href' => route('docs')],
             ['label' => 'Examples', 'href' => '/#examples'],
             ['label' => 'Changelog', 'href' => 'https://github.com/laracord/framework/releases']

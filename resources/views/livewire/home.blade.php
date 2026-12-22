@@ -425,13 +425,13 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           @foreach ([
-            ['icon' => 'terminal', 'title' => 'Laravel Zero Powered', 'description' => 'Built on Laravel Zero micro-framework with full access to Laravel features like Eloquent, caching, and services.'],
+            ['icon' => 'terminal', 'title' => 'Powered by Laravel', 'description' => 'Built directly on Laravel 13 with full access to features like Eloquent, caching, queues, and validation.'],
             ['icon' => 'puzzle', 'title' => 'Plugin Ecosystem', 'description' => 'Extensible plugin system allows for reusable components and a growing ecosystem of Discord bot functionality.'],
             ['icon' => 'search', 'title' => 'Auto-Discovery', 'description' => 'Automatic discovery of commands, slash commands, events, and tasks from your app directories with zero configuration.'],
             ['icon' => 'layers', 'title' => 'Command Middleware', 'description' => 'Global and individual command middleware for rate limiting, authentication, and custom logic processing.'],
             ['icon' => 'server', 'title' => 'HTTP Server', 'description' => 'Optional HTTP server with native Laravel routing and Livewire support for web dashboards and webhooks.'],
             ['icon' => 'monitor', 'title' => 'Interactive Console', 'description' => 'Beautiful console with custom prompts, colorful logging, and real-time bot interaction during development.'],
-            ['icon' => 'clock', 'title' => 'Background Tasks', 'description' => 'Generate asynchronous services and tasks that run parallel to your bot for scheduled operations.'],
+            ['icon' => 'clock', 'title' => 'Background Tasks', 'description' => 'Run tasks in the background to post updates, send reminders, or change the status of your bot.'],
             ['icon' => 'shield-check', 'title' => 'Error Handling', 'description' => 'Laravel-native exception handling with Collision for beautiful error rendering and comprehensive logging.']
           ] as $feature)
             <div class="flex flex-col gap-6 border py-6 shadow-sm bg-[#1a1a1a]/70 backdrop-blur-sm border-[#333333] hover:border-primary-500/60 hover:shadow-[0_0_30px_rgba(229,57,43,0.2)] hover:bg-[#1a1a1a]/90 transition-all duration-500 group rounded-xl overflow-hidden transform hover:scale-[1.02]">
@@ -502,7 +502,7 @@
             @foreach ([
               'commands' => [
                 'title' => 'Commands',
-                'description' => 'Traditional prefix commands with interactive components',
+                'description' => 'Chat commands with interactive components',
                 'filename' => 'PingCommand.php',
                 'file' => 'command.php',
               ],
@@ -644,9 +644,9 @@
           @foreach ([
             [
               'icon' => 'terminal',
-              'title' => 'Laravel Zero',
-              'description' => 'Built on Laravel\'s micro-framework for console applications.',
-              'link' => 'https://laravel-zero.com',
+              'title' => 'Laravel',
+              'description' => 'The PHP framework that powers every part of your bot.',
+              'link' => 'https://laravel.com',
             ],
             [
               'icon' => 'server',
@@ -815,27 +815,27 @@
           @foreach ([
             [
                 'question' => 'What is Laracord?',
-                'answer' => 'Laracord is a micro-framework that provides a powerful starting point for building Discord bots. It leverages the elegance of Laravel and the DiscordPHP library to enable developers to create functional, elegant bots with features like databases, caching, and more.'
+                'answer' => 'Laracord is a framework for building Discord bots with Laravel. It connects to Discord using DiscordPHP and gives you a simple place for everything a bot is made of, such as commands, events, and scheduled tasks.'
             ],
             [
                 'question' => 'How does Laracord work with Laravel?',
-                'answer' => 'Laracord is built on Laravel Zero, a lightweight micro-framework for console applications. It incorporates familiar Laravel patterns such as Eloquent ORM, service providers, dependency injection, and Artisan-like commands (accessed via `php laracord`), making it accessible for Laravel developers while focusing on Discord bot development.'
+                'answer' => 'Laracord is built directly on Laravel 13. Eloquent, the cache, queues, validation, and the rest of the framework work the same way they do in any other Laravel application.'
             ],
             [
                 'question' => 'Can I use Laracord in an existing Laravel project?',
-                'answer' => 'No, Laracord is designed as a standalone starting point using Laravel Zero for console-based applications like Discord bots. It is installed via `composer create-project`, creating a new project structure. It is not intended as a package to integrate directly into an existing Laravel web application. For integration needs, consider connecting via shared databases or APIs instead.'
+                'answer' => 'Yes! You may install Laracord in an existing Laravel 13 application and start your bot using Artisan. To learn how, check out the installation page of the documentation.'
             ],
             [
                 'question' => 'Do I need to know Discord\'s API?',
-                'answer' => 'Not necessarily! Laracord abstracts much of the Discord API complexity through DiscordPHP, allowing you to build bots using Laravel-style syntax. Basic understanding of Discord concepts like intents, commands, and events is helpful but not required to get started.'
+                'answer' => 'No. Laracord takes care of the details for you, such as registering your slash commands and responding to buttons. The documentation explains everything else as you need it.'
             ],
             [
                 'question' => 'What databases does Laracord support?',
-                'answer' => 'Laracord supports all databases compatible with Laravel, including MySQL, PostgreSQL, and SQLite. You can use Eloquent models to manage Discord-related data, such as user preferences or server settings, leveraging Laravel\'s out-of-the-box database and caching features via Laravel Zero.'
+                'answer' => 'Your bot uses SQLite by default, so there is nothing to set up. You may also use MySQL, PostgreSQL, or any other database that is supported by Laravel.'
             ],
             [
                 'question' => 'Can I use Laracord for web interfaces?',
-                'answer' => 'Yes! Laracord includes an optional HTTP server powered by ReactPHP, which supports Laravel routing for building APIs or webhooks. You can also integrate Laravel Livewire (installed separately via Composer) for real-time web interfaces, such as admin panels or dashboards that interact with your bot\'s data. However, the HTTP server is recommended for personal or internal use rather than public user-facing applications.'
+                'answer' => 'Yes! Laracord includes an HTTP server that supports Laravel routes, Blade, and Livewire, so you may add a dashboard, an API, or a webhook to your bot. Your users may also log in using their Discord account.'
             ],
           ] as $index => $item)
             <div
