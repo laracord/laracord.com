@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9f08bc46de7d10c929240c61eb38242e",
+    "content-hash": "d9e8633ea517e959a870d03888dea00d",
     "packages": [
         {
             "name": "blade-ui-kit/blade-heroicons",
@@ -2329,16 +2329,16 @@
         },
         {
             "name": "log1x/laravel-webfonts",
-            "version": "v1.0.3",
+            "version": "v2.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Log1x/laravel-webfonts.git",
-                "reference": "19f1cd0edefe3a35054fbffa4b579e6ad2c70799"
+                "reference": "41bea5529ff2fe0c7969e3b9fed2ee55b95c8b60"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Log1x/laravel-webfonts/zipball/19f1cd0edefe3a35054fbffa4b579e6ad2c70799",
-                "reference": "19f1cd0edefe3a35054fbffa4b579e6ad2c70799",
+                "url": "https://api.github.com/repos/Log1x/laravel-webfonts/zipball/41bea5529ff2fe0c7969e3b9fed2ee55b95c8b60",
+                "reference": "41bea5529ff2fe0c7969e3b9fed2ee55b95c8b60",
                 "shasum": ""
             },
             "require": {
@@ -2379,7 +2379,7 @@
             "description": "Download, install, and preload over 1500 Google fonts locally in your Laravel project",
             "support": {
                 "issues": "https://github.com/Log1x/laravel-webfonts/issues",
-                "source": "https://github.com/Log1x/laravel-webfonts/tree/v1.0.3"
+                "source": "https://github.com/Log1x/laravel-webfonts/tree/v2.0.1"
             },
             "funding": [
                 {
@@ -2387,7 +2387,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-02-28T09:04:55+00:00"
+            "time": "2025-02-28T20:07:12+00:00"
         },
         {
             "name": "mallardduck/blade-lucide-icons",
