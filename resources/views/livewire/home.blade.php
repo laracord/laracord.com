@@ -4,7 +4,6 @@
 
 <div class="min-h-screen bg-[#0a0a0a] dark" x-data="{
   mobileMenuOpen: false,
-  activeSection: 'home',
   init() {
     this.$watch('mobileMenuOpen', value => document.body.style.overflow = value ? 'hidden' : '');
   }
@@ -19,30 +18,8 @@
               wire:navigate
               aria-label="Laracord"
             >
-              <x-logo size="xl" />
+              <x-logo size="lg" />
             </a>
-          </div>
-        </div>
-
-        <div class="hidden lg:block">
-          <div class="ml-10 flex items-baseline space-x-8">
-            @foreach ([
-              ['href' => '#features', 'label' => 'Features', 'id' => 'features'],
-              ['href' => '#examples', 'label' => 'Examples', 'id' => 'examples'],
-              ['href' => '#getting-started', 'label' => 'Get Started', 'id' => 'getting-started'],
-              ['href' => '#faq', 'label' => 'FAQ', 'id' => 'faq']
-            ] as $item)
-              <a
-                href="{{ $item['href'] }}"
-                :class="{
-                  'text-primary-500': activeSection === '{{ $item['id'] }}',
-                  'text-white/80 hover:text-primary-500': activeSection !== '{{ $item['id'] }}'
-                }"
-                class="transition-colors px-3 py-2 text-sm font-medium"
-              >
-                {{ $item['label'] }}
-              </a>
-            @endforeach
           </div>
         </div>
 
@@ -188,7 +165,6 @@
   <div class="pt-8">
     <section
       id="home"
-      x-intersect:enter="activeSection = $el.id"
       class="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 overflow-hidden"
     >
       <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(229,57,43,0.07)_0%,transparent_65%)]"></div>
@@ -399,7 +375,6 @@
 
     <section
       id="features"
-      x-intersect:enter="activeSection = $el.id"
       class="py-24 px-4 relative"
     >
 
@@ -446,7 +421,6 @@
 
     <section
       id="examples"
-      x-intersect:enter="activeSection = $el.id"
       class="py-20 px-4 relative"
     >
       <div class="max-w-7xl mx-auto relative">
@@ -659,7 +633,6 @@
 
     <section
       id="getting-started"
-      x-intersect:enter="activeSection = $el.id"
       class="py-24 px-4 relative"
     >
 
@@ -754,7 +727,6 @@
 
     <section
       id="faq"
-      x-intersect:enter="activeSection = $el.id"
       class="py-24 px-4 relative"
     >
       <div class="max-w-4xl mx-auto relative z-10">
