@@ -20,6 +20,7 @@ While your bot is running, you may type a prompt in your terminal to control it.
 | --- | --- | --- |
 | `help` | Show the available prompts. | `?`, `list` |
 | `status` | Show how long your bot has been online and what it has loaded. | |
+| `version` | Show the installed versions of Laracord, Laravel, DiscordPHP, and PHP. | |
 | `invite` | Show the link used to invite your bot to a server. | |
 | `restart` | Reconnect to Discord. | `reboot`, `reconnect` |
 | `clear` | Clear the terminal. | `cls` |
