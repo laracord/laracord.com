@@ -59,7 +59,7 @@ The command is only handled when the middleware calls `$next`.
 
 The context contains the command and the message or interaction that it was used with:
 
-| | Description |
+| Property | Description |
 | --- | --- |
 | `$context->source` | The message or interaction. |
 | `$context->command` | The command that is being used. |

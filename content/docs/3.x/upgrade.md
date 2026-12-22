@@ -143,8 +143,8 @@ Then, move everything in your `Bot` class to its new location and delete the `ap
 | Laracord 2.x | Laracord 3.x |
 | --- | --- |
 | `routes()` | `withRoutes(fn (Router $router) => ...)` |
-| `middleware()` | `withMiddleware(fn (Middleware $middleware) => $middleware->append([...]))` |
-| `prependMiddleware()` | `withMiddleware(fn (Middleware $middleware) => $middleware->prepend([...]))` |
+| `middleware()` | `$middleware->append([...])` in `withMiddleware` |
+| `prependMiddleware()` | `$middleware->prepend([...])` in `withMiddleware` |
 | `beforeBoot()` | `registerHook(Hook::BEFORE_BOOT, fn (Laracord $bot) => ...)` |
 | `afterBoot()` | `registerHook(Hook::AFTER_BOOT, fn (Laracord $bot) => ...)` |
 | `$showCommands = false` | `hideCommands()` |

@@ -61,6 +61,12 @@ class Docs extends Model
                 'insert' => 'before',
                 'symbol' => '#',
             ],
+            'table' => [
+                'wrap' => [
+                    'enabled' => true,
+                    'attributes' => ['class' => 'table-wrapper'],
+                ],
+            ],
         ], [
             new HeadingPermalinkExtension,
             new PhikiExtension(Theme::GithubDark, app(Phiki::class)),
