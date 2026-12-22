@@ -84,15 +84,28 @@ $this
 
 If you are not sure whether the message was sent by your bot, use the `editOrReply` method.
 
-Buttons and select menus are kept when they are not part of the new message. To remove them, clear the components of the message:
+Buttons and select menus are kept when they are not part of the new message. To remove them, [load the message](#content-loading-messages) first.
+
+### Loading Messages
+
+To change part of an existing message, load it using the `from` method. Everything else stays the same:
 
 ```php
-$message = $this
-    ->message('The poll has ended.')
-    ->build()
-    ->setComponents([]);
+$this
+    ->message()
+    ->from($interaction)
+    ->content('The poll has ended.')
+    ->clearButtons()
+    ->edit($interaction);
+```
 
-$interaction->updateMessage($message);
+You may also use the `from` method to send a copy of a message. Polls and attached files are not included:
+
+```php
+$this
+    ->message()
+    ->from($message)
+    ->send('123456789012345678');
 ```
 
 ### Sent Messages
