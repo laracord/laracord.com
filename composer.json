@@ -8,26 +8,24 @@
   ],
   "license": "MIT",
   "require": {
-    "php": "^8.2",
+    "php": "^8.3",
     "blade-ui-kit/blade-heroicons": "^2.2",
     "blade-ui-kit/blade-icons": "^1.5",
     "guzzlehttp/guzzle": "^7.2",
-    "laravel/framework": "^11.0",
+    "laravel/framework": "^13.0",
     "laravel/sanctum": "^4.0",
-    "laravel/tinker": "^2.8",
+    "laravel/tinker": "^3.0",
     "livewire/livewire": "^3.3",
     "log1x/laravel-webfonts": "^1.0",
     "mallardduck/blade-lucide-icons": "^1.23",
     "phiki/phiki": "^2.2",
     "romanzipp/laravel-seo": "^2.6",
-    "ryangjchandler/orbit": "^1.2",
-    "spatie/laravel-responsecache": "^7.4"
+    "ryangjchandler/orbit": "^1.2"
   },
   "require-dev": {
     "fakerphp/faker": "^1.9.1",
     "laravel/pint": "^1.0",
     "laravel/sail": "^1.18",
-    "log1x/envoyer-deploy-commands": "^1.1",
     "mockery/mockery": "^1.4.4",
     "nunomaduro/collision": "^8.1",
     "spatie/laravel-ignition": "^2.0"

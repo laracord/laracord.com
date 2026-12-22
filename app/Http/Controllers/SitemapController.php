@@ -4,13 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\Docs;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class SitemapController extends Controller
 {
     /**
      * Render the sitemap.
      *
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function index(Request $request)
     {

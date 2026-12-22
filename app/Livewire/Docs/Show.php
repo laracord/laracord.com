@@ -12,7 +12,7 @@ class Show extends Component
     /**
      * The page.
      *
-     * @var \App\Models\Docs
+     * @var Docs
      */
     public $page;
 
