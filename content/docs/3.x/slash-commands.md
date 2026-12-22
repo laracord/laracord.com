@@ -185,47 +185,111 @@ $file = $interaction->data->resolved->attachments->get('id', $this->value('file'
 
 ### Subcommands
 
-Subcommands allow a single command to do multiple things, such as `/ticket open` and `/ticket close`. Each of them may have its own options:
+Subcommands allow a single command to do multiple things, such as `/ticket open` and `/ticket close`. To create a subcommand, use the `--subcommand` option:
+
+```shell
+php laracord make:slash-command OpenTicket --subcommand --command=open
+```
+
+A subcommand has its own options and is handled the same way as a slash command:
+
+```php
+<?php
+
+namespace App\SlashCommands;
+
+use Discord\Parts\Interactions\Command\Option;
+use Discord\Parts\Interactions\Interaction;
+use Laracord\Commands\Subcommand;
+
+class OpenTicket extends Subcommand
+{
+    /**
+     * The subcommand name.
+     *
+     * @var string
+     */
+    protected $name = 'open';
+
+    /**
+     * The subcommand description.
+     *
+     * @var string
+     */
+    protected $description = 'Open a ticket.';
+
+    /**
+     * The subcommand options.
+     *
+     * @var array
+     */
+    protected $options = [
+        [
+            'name' => 'topic',
+            'description' => 'What do you need help with?',
+            'type' => Option::STRING,
+            'required' => true,
+        ],
+    ];
+
+    /**
+     * Handle the subcommand.
+     */
+    public function handle(Interaction $interaction): void
+    {
+        $this
+            ->message("Your ticket about {$this->value('topic')} was opened.")
+            ->reply($interaction);
+    }
+}
+```
+
+Then, add it to the `subcommands` property of a slash command. The slash command does not need any options or a `handle` method:
+
+```php
+/**
+ * The subcommands of the command.
+ *
+ * @var array
+ */
+protected $subcommands = [
+    OpenTicket::class,
+    CloseTicket::class,
+];
+```
+
+The middleware and restrictions of a slash command apply to all of its subcommands. Subcommands may also have their own middleware, `admin` property, and `authorize` method.
+
+To group your subcommands, such as `/ticket manage close`, give a subcommand its own `subcommands`.
+
+#### Inline Subcommands
+
+Subcommands may also be defined in the `options` property of a slash command:
 
 ```php
 protected $options = [
     [
-        'name' => 'open',
-        'description' => 'Open a ticket.',
+        'name' => 'close',
+        'description' => 'Close a ticket.',
         'type' => Option::SUB_COMMAND,
         'options' => [
             [
-                'name' => 'topic',
-                'description' => 'What do you need help with?',
+                'name' => 'reason',
+                'description' => 'Why is the ticket being closed?',
                 'type' => Option::STRING,
-                'required' => true,
             ],
         ],
-    ],
-    [
-        'name' => 'close',
-        'description' => 'Close your ticket.',
-        'type' => Option::SUB_COMMAND,
     ],
 ];
 ```
 
-The `option` method allows you to determine which subcommand was used, while the values of its options are retrieved using "dot" notation:
+They are handled by the slash command. The `option` method allows you to determine which subcommand was used, while the values of its options are retrieved using "dot" notation:
 
 ```php
-public function handle(Interaction $interaction): void
-{
-    $response = $this->option('open')
-        ? "Your ticket about {$this->value('open.topic')} was opened."
-        : 'Your ticket was closed.';
-
-    $this
-        ->message($response)
-        ->reply($interaction);
+if ($this->option('close')) {
+    $reason = $this->value('close.reason');
 }
 ```
-
-Subcommands may be grouped one level further using the `Option::SUB_COMMAND_GROUP` type.
 
 ## Autocomplete
 
@@ -269,7 +333,7 @@ public function autocomplete(): array
 }
 ```
 
-The options of a subcommand use "dot" notation, such as `open.topic`.
+The options of an [inline subcommand](#content-inline-subcommands) use "dot" notation, such as `close.reason`.
 
 Autocomplete is available for text and number options, and Discord shows up to 25 suggestions. Since they are only suggestions, users may still enter something else.
 

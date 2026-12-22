@@ -168,6 +168,8 @@ $this
     ->send('123456789012345678');
 ```
 
+The routes of a [subcommand](/docs/3.x/slash-commands#content-subcommands) also include the name of its command, such as `ticket.open@cancel`.
+
 ## Modals
 
 Modals are forms that open on top of Discord. You may show one in response to a slash command, context menu, button, or select menu:
