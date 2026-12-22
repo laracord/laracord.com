@@ -7,7 +7,7 @@ priority: 1
 group: 'Prologue'
 ---
 
-Laracord 3 is a significant update. The framework has been rebuilt on Laravel 13 and adds support for sharding, Discord's newer components, logging in with Discord, and testing your bot.
+Laracord 3 is our biggest release yet. Nearly every part of the framework has been rewritten, and your bot is now a full Laravel 13 application.
 
 For a complete list of changes, check out the [release notes](https://github.com/laracord/framework/releases) on GitHub. If you are upgrading an existing bot, please read the [upgrade guide](/docs/3.x/upgrade).
 
