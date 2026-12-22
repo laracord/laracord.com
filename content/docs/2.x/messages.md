@@ -251,7 +251,7 @@ You can also conditionally display a field:
 $this
     ->message('Hello world!')
     ->field('Field 1', 'Value 1')
-    ->field('Field 2', 'Value 2', hidden: true);
+    ->field('Field 2', 'Value 2', condition: true);
 ```
 
 ### Files
