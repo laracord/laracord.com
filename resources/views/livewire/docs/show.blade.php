@@ -135,20 +135,20 @@
   >
     <div class="h-full overflow-y-auto p-6 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-300 dark:scrollbar-thumb-white/10 hover:scrollbar-thumb-gray-400 dark:hover:scrollbar-thumb-white/20">
       <nav>
-        <ul class="space-y-6 pb-8">
+        <ul class="space-y-5 pb-8">
           @foreach ($menu as $group => $items)
             <li>
-              <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-white/40 mb-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-white/40 mb-2">
                 {{ $group }}
               </h3>
 
               @if ($items)
-                <ul class="space-y-1">
+                <ul class="space-y-0.5">
                   @foreach ($items as $item)
                     <li>
                       <a
                         @class([
-                          'block px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200',
+                          'block px-3 py-1.5 text-sm rounded-md transition-colors',
                           'bg-primary-500/10 text-primary-500' => request()->url() === route('docs.show', ['version' => $version, 'page' => $item['slug']]),
                           'text-gray-600 dark:text-white/70 hover:text-gray-800 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#1a1a1a]' => request()->url() !== route('docs.show', ['version' => $version, 'page' => $item['slug']]),
                         ])
@@ -212,25 +212,25 @@
   </div>
 
   <div class="pt-16">
-    <div class="max-w-7xl mx-auto px-4 py-8 md:py-16">
-      <div class="grid grid-cols-1 gap-y-8 lg:gap-x-8 lg:grid-cols-4">
-        <div class="hidden lg:block lg:col-span-1">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+      <div class="grid grid-cols-1 gap-y-8 lg:gap-x-12 lg:grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,1fr)_13rem]">
+        <div class="hidden lg:block">
           <div class="sticky top-24 h-[calc(100vh-6rem)] overflow-y-auto pr-2 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-300 dark:scrollbar-thumb-white/10 hover:scrollbar-thumb-gray-400 dark:hover:scrollbar-thumb-white/20">
             <nav>
-              <ul class="space-y-6 pb-8">
+              <ul class="space-y-5 pb-8">
                 @foreach ($menu as $group => $items)
                   <li>
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-white/40 mb-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-white/40 mb-2">
                       {{ $group }}
                     </h3>
 
                     @if ($items)
-                      <ul class="space-y-1">
+                      <ul class="space-y-0.5">
                         @foreach ($items as $item)
                           <li>
                             <a
                               @class([
-                                'block px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200',
+                                'block px-3 py-1.5 text-sm rounded-md transition-colors',
                                 'bg-primary-500/10 text-primary-500' => request()->url() === route('docs.show', ['version' => $version, 'page' => $item['slug']]),
                                 'text-gray-600 dark:text-white/70 hover:text-gray-800 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#1a1a1a]' => request()->url() !== route('docs.show', ['version' => $version, 'page' => $item['slug']]),
                               ])
@@ -250,14 +250,14 @@
           </div>
         </div>
 
-        <div class="lg:col-span-2">
+        <div class="min-w-0">
           <div class="max-w-3xl">
-            <h1 class="text-4xl md:text-5xl font-bold text-primary-500 mb-2">
+            <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-primary-500 mb-6">
               {{ $page->title }}
             </h1>
 
             <div
-              class="lg:hidden mb-8 mt-6"
+              class="xl:hidden mb-8"
               x-data="tableOfContents()"
               x-init="generateToc()"
             >
@@ -268,7 +268,7 @@
                 </h3>
 
                 <nav>
-                  <ul class="space-y-1 text-sm">
+                  <ul class="text-[0.8125rem]">
                     <template x-for="heading in headings" :key="heading.id">
                       <li>
                         <a
@@ -291,20 +291,19 @@
               </div>
             </div>
 
-            <div id="content" x-data="codeBlocks()" x-init="addCopyButtons()" class="prose prose-lg max-w-none
-              prose-headings:text-gray-900 dark:prose-headings:text-white prose-headings:font-bold
-              prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-6
-              prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-4
-              prose-p:text-gray-700 dark:prose-p:text-white/80 prose-p:leading-relaxed
+            <div id="content" x-data="codeBlocks()" x-init="addCopyButtons()" class="prose max-w-none
+              prose-headings:text-gray-900 dark:prose-headings:text-white prose-headings:font-semibold
+              prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
+              prose-h3:text-lg prose-h3:mt-8 prose-h3:mb-3
+              prose-p:text-gray-700 dark:prose-p:text-white/80 prose-p:my-4
               prose-a:text-primary-500 prose-a:no-underline prose-a:font-medium prose-a:transition-colors prose-a:hover:text-primary-400
               prose-strong:text-gray-900 dark:prose-strong:text-white prose-strong:font-semibold
-              prose-ul:text-gray-700 dark:prose-ul:text-white/80 prose-li:text-gray-700 dark:prose-li:text-white/80
-              prose-img:rounded-xl prose-img:shadow-2xl prose-img:border prose-img:border-gray-200 dark:prose-img:border-[#333333]/50"
+              prose-ul:text-gray-700 dark:prose-ul:text-white/80 prose-li:text-gray-700 dark:prose-li:text-white/80 prose-ul:my-4 prose-li:my-1 prose-img:rounded-lg"
             >
               {!! $page->html !!}
             </div>
 
-            <div class="mt-16 pt-8 border-t border-gray-200 dark:border-[#333333]/25">
+            <div class="mt-12 pt-6 border-t border-gray-200 dark:border-[#333333]/25">
               <a
                 class="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-white/50 dark:hover:text-primary-500 hover:text-primary-500 transition-colors group"
                 href="https://github.com/laracord/laracord.com/blob/main/content/docs/{{ $version }}/{{ $page->slug }}.md"
@@ -319,19 +318,19 @@
           </div>
         </div>
 
-        <div class="hidden lg:block lg:col-span-1"
+        <div class="hidden xl:block"
           x-data="tableOfContents()"
           x-init="generateToc()"
         >
-          <div class="sticky top-24 h-[calc(100vh-6rem)] overflow-y-auto pl-6 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-300 dark:scrollbar-thumb-white/10 hover:scrollbar-thumb-gray-400 dark:hover:scrollbar-thumb-white/20">
-            <div x-show="headings.length > 0" class="space-y-4">
+          <div class="sticky top-24 h-[calc(100vh-6rem)] overflow-y-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-300 dark:scrollbar-thumb-white/10 hover:scrollbar-thumb-gray-400 dark:hover:scrollbar-thumb-white/20">
+            <div x-show="headings.length > 0" class="space-y-3">
               <h3 class="flex items-center gap-2 text-sm font-medium text-gray-900 dark:text-white">
                 <x-lucide-list class="w-4 h-4 opacity-60" />
                 On this page
               </h3>
 
               <nav>
-                <ul class="space-y-1 text-sm">
+                <ul class="text-[0.8125rem]">
                   <template x-for="heading in headings" :key="heading.id">
                     <li>
                       <a

@@ -1,6 +1,26 @@
 #content {
+  > :first-child {
+    @apply mt-0;
+  }
+
+  h2 + h3 {
+    @apply mt-5;
+  }
+
+  h2:has(+ p > em:only-child) {
+    @apply mb-1;
+  }
+
+  h2 + p:has(> em:only-child) {
+    @apply mt-0 text-sm;
+
+    em {
+      @apply text-gray-500 not-italic dark:text-white/50;
+    }
+  }
+
   :not(pre) > code {
-    @apply rounded-md bg-gray-100 px-1.5 py-0.5 font-mono text-[0.85em] font-medium text-primary-600 dark:bg-white/8 dark:text-primary-300;
+    @apply rounded bg-gray-100 px-1 py-0.5 font-mono text-[0.85em] font-medium text-primary-600 dark:bg-white/8 dark:text-primary-300;
 
     &::before,
     &::after {
@@ -12,7 +32,7 @@
     @apply relative;
 
     button {
-      @apply absolute top-3 right-3 rounded-md border border-white/10 bg-[#1f1f1f] px-2 py-1 text-xs font-medium text-white/60 opacity-0 transition hover:text-white focus-visible:opacity-100;
+      @apply absolute top-2.5 right-2.5 rounded-md border border-white/10 bg-[#1f1f1f] px-2 py-1 text-xs font-medium text-white/60 opacity-0 transition hover:text-white focus-visible:opacity-100;
     }
 
     &:hover button {
@@ -21,20 +41,33 @@
   }
 
   pre {
-    @apply my-6 max-h-160 overflow-auto rounded-xl border border-[#333333]/50 bg-[#121212]! p-5 text-sm leading-relaxed scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent;
+    @apply my-4 overflow-x-auto rounded-lg border border-[#333333]/50 bg-[#121212]! px-4 py-3.5 text-[0.8125rem] leading-6 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent;
 
     code {
-      @apply font-mono text-sm leading-relaxed;
+      @apply font-mono text-[0.8125rem] leading-6;
+    }
+
+    .insert,
+    .remove {
+      @apply -mx-4 block px-4;
+    }
+
+    .insert {
+      @apply bg-green-500/15;
+    }
+
+    .remove {
+      @apply bg-red-500/15;
     }
   }
 
   blockquote {
-    @apply rounded-lg border-l-4 border-blue-500 bg-blue-50 px-5 py-4 text-base font-normal not-italic text-gray-700 dark:bg-blue-500/10 dark:text-white/80;
+    @apply my-5 rounded-md border-l-2 border-blue-500 bg-blue-50 px-4 py-3 text-sm font-normal not-italic text-gray-700 dark:bg-blue-500/10 dark:text-white/80;
 
     quotes: none;
 
     h4 {
-      @apply mt-0 mb-1 text-sm font-bold tracking-wide text-blue-600 uppercase dark:text-blue-400;
+      @apply mt-0 mb-1 text-xs font-bold tracking-wide text-blue-600 uppercase dark:text-blue-400;
     }
 
     p {
@@ -51,7 +84,7 @@
   }
 
   table {
-    @apply text-base;
+    @apply my-5 text-sm;
 
     th {
       @apply text-gray-900 dark:text-white;
@@ -67,11 +100,11 @@
   }
 
   .heading-permalink {
-    @apply mr-2 text-primary-500 no-underline transition hover:opacity-100 md:-ml-6.5 md:opacity-0;
+    @apply mr-2 text-primary-500 no-underline transition hover:opacity-100 md:absolute md:-left-6 md:mr-0 md:opacity-0;
   }
 
   :is(h2, h3, h4) {
-    @apply scroll-mt-24;
+    @apply relative scroll-mt-24;
 
     &:hover .heading-permalink {
       @apply opacity-100;
