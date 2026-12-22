@@ -291,23 +291,17 @@
               </div>
             </div>
 
-            <div id="content" class="prose prose-lg max-w-none
+            <div id="content" x-data="codeBlocks()" x-init="addCopyButtons()" class="prose prose-lg max-w-none
               prose-headings:text-gray-900 dark:prose-headings:text-white prose-headings:font-bold
               prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-6
               prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-4
               prose-p:text-gray-700 dark:prose-p:text-white/80 prose-p:leading-relaxed
               prose-a:text-primary-500 prose-a:no-underline prose-a:font-medium prose-a:transition-colors prose-a:hover:text-primary-400
               prose-strong:text-gray-900 dark:prose-strong:text-white prose-strong:font-semibold
-              prose-code:text-white prose-code:bg-[#121212] prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:font-normal prose-code:before:content-[''] prose-code:after:content-['']
-              prose-pre:bg-[#121212] prose-pre:text-white prose-pre:border-0 prose-pre:shadow-xl
               prose-ul:text-gray-700 dark:prose-ul:text-white/80 prose-li:text-gray-700 dark:prose-li:text-white/80
-              prose-blockquote:text-gray-700 dark:prose-blockquote:text-white/70 prose-blockquote:border-l-blue-500 prose-blockquote:bg-blue-50 dark:prose-blockquote:bg-[#1a1a1a] prose-blockquote:py-3 prose-blockquote:px-6 prose-blockquote:rounded-lg
-              [&_blockquote]:!text-gray-700 dark:[&_blockquote]:!text-white/70 [&_blockquote]:!bg-blue-50 dark:[&_blockquote]:!bg-[#1a1a1a] [&_blockquote]:!border-l-blue-500
-              [&_blockquote_h4]:!text-blue-600 dark:[&_blockquote_h4]:!text-blue-400 [&_blockquote_strong]:!text-blue-600 dark:[&_blockquote_strong]:!text-blue-400
-              [&_blockquote_a]:!text-blue-600 dark:[&_blockquote_a]:!text-blue-400
               prose-img:rounded-xl prose-img:shadow-2xl prose-img:border prose-img:border-gray-200 dark:prose-img:border-[#333333]/50"
             >
-              @markdom($page->content)
+              {!! $page->html !!}
             </div>
 
             <div class="mt-16 pt-8 border-t border-gray-200 dark:border-[#333333]/25">
@@ -365,9 +359,36 @@
   <x-footer />
 
   @pushOnce('scripts')
-    @markdomStyles
-
     <script>
+      function codeBlocks() {
+        return {
+          addCopyButtons() {
+            if (!navigator.clipboard) return;
+
+            this.$el.querySelectorAll('pre').forEach((pre) => {
+              const wrapper = document.createElement('div');
+              const button = document.createElement('button');
+
+              wrapper.className = 'code-block';
+
+              button.type = 'button';
+              button.textContent = 'Copy';
+
+              button.addEventListener('click', async () => {
+                await navigator.clipboard.writeText(pre.textContent);
+
+                button.textContent = 'Copied';
+
+                setTimeout(() => (button.textContent = 'Copy'), 2000);
+              });
+
+              pre.replaceWith(wrapper);
+              wrapper.append(pre, button);
+            });
+          },
+        }
+      }
+
       function tableOfContents() {
         return {
           headings: [],

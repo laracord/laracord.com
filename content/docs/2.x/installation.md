@@ -63,7 +63,7 @@ These can be found and enabled in the developer portal under `Settings > Bot > P
 
 Once you obtain a bot token, you can configure it inside of `.env`:
 
-```env
+```ini
 DISCORD_TOKEN=...
 ```
 

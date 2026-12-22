@@ -17,7 +17,7 @@ Laracord has full support for Laravel's ORM [Eloquent](https://laravel.com/docs/
 
 To use MySQL instead of Laracord's default SQLite driver, you may set the `DB_CONNECTION` to `mysql` and provide the database credentials in your `.env` file:
 
-```env
+```ini
 DB_CONNECTION=mysql
 DB_HOST=
 DB_DATABASE=

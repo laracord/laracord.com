@@ -21,7 +21,7 @@ By default, the HTTP server will be accessible on port `:8080`.
 
 This can be configured by specifying a port and optional IP to the `HTTP_SERVER` environment variable:
 
-```env
+```ini
 HTTP_SERVER=:8080 # Binds on all addresses.
 HTTP_SERVER=127.0.0.1:8080 # Binds on localhost.
 ```

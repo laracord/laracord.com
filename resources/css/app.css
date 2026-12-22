@@ -1,6 +1,6 @@
 @import './common/fonts.css' layer(base);
-@import './common/tooltips' layer(base);
-@import './common/code' layer(base);
+@import './common/tooltips.css' layer(base);
+@import './common/docs.css';
 
 @import 'tailwindcss';
 

@@ -556,9 +556,9 @@
 
                     <div class="relative bg-gradient-to-br from-[#0a0a0a]/95 to-[#1a1a1a]/60 backdrop-blur-sm">
                       <div class="p-6 text-sm overflow-x-auto font-mono scrollbar-thin scrollbar-track-[#1a1a1a] scrollbar-thumb-primary-500/60 hover:scrollbar-thumb-primary-500/80 [&_pre]:m-0 [&_pre]:bg-transparent! [&_code]:text-sm [&_code]:leading-relaxed">
-                        {!! Cache::rememberForever("example_html_{$key}", fn () => (new Phiki())->codeToHtml(
+                        {!! app(Phiki::class)->codeToHtml(
                           file_get_contents(resource_path("views/examples/{$item['file']}")), Grammar::Php, Theme::GithubDark
-                        )) !!}
+                        ) !!}
                       </div>
 
                       <div class="absolute inset-0 bg-gradient-to-t from-primary-500/3 to-transparent pointer-events-none opacity-60"></div>

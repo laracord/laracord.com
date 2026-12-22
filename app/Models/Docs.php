@@ -4,7 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Str;
+use League\CommonMark\Extension\HeadingPermalink\HeadingPermalinkExtension;
 use Orbit\Concerns\Orbital;
+use Phiki\Adapters\CommonMark\PhikiExtension;
+use Phiki\Phiki;
+use Phiki\Theme\Theme;
 
 class Docs extends Model
 {
@@ -41,6 +46,24 @@ class Docs extends Model
         return route('docs.show', [
             'version' => $this->version,
             'page' => $this->slug,
+        ]);
+    }
+
+    /**
+     * Retrieve the content as HTML.
+     */
+    public function getHtmlAttribute(): string
+    {
+        return Str::markdown($this->content, [
+            'html_input' => 'strip',
+            'heading_permalink' => [
+                'html_class' => 'heading-permalink',
+                'insert' => 'before',
+                'symbol' => '#',
+            ],
+        ], [
+            new HeadingPermalinkExtension,
+            new PhikiExtension(Theme::GithubDark, app(Phiki::class)),
         ]);
     }
 

@@ -27,7 +27,7 @@ $ composer require openai-php/client
 
 and then add your API key to `.env`:
 
-```env
+```ini
 OPENAI_API_KEY=sk-...
 ```
 
