@@ -275,9 +275,19 @@ Autocomplete is available for text and number options, and Discord shows up to 2
 
 ## Restricting Slash Commands
 
-Slash commands support the same `admin`, `guild`, `directMessage`, `enabled`, and `isEnabled` options as [commands](/docs/3.x/commands#content-restricting-commands).
+Slash commands support the same `admin`, `guild`, `directMessage`, and `enabled` properties as [commands](/docs/3.x/commands#content-restricting-commands), along with the `isEnabled` and `authorize` methods. The `authorize` method may also use the options of the command:
 
-When someone who is not an admin uses an admin command, they are told that they do not have permission. You may change this response in the `bot` method of your `BotServiceProvider`:
+```php
+/**
+ * Determine if the user is authorized to use the command.
+ */
+public function authorize(Interaction $interaction): bool
+{
+    return $this->value('user') !== $interaction->user->id;
+}
+```
+
+When a user is not allowed to use a slash command, they are told that they do not have permission. To give them a specific reason, return a [response](/docs/3.x/commands#content-authorization) from the `authorize` method. You may change the default response in the `bot` method of your `BotServiceProvider`:
 
 ```php
 use Discord\Parts\Interactions\Interaction;

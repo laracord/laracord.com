@@ -117,7 +117,7 @@ The `$message` and `$args` parameters may be left out when you do not need them,
 
 ## Restricting Commands
 
-When a user is not allowed to use a command, your bot does not respond to them. If the options below do not cover your needs, you may write your own [middleware](/docs/3.x/middleware).
+When a user is not allowed to use a command, your bot does not respond to them by default. If the options below do not cover your needs, you may write your own [middleware](/docs/3.x/middleware).
 
 ### Admins
 
@@ -130,6 +130,33 @@ To only allow your bot's [admins](/docs/3.x/installation#content-bot-admins) to 
  * @var bool
  */
 protected $admin = true;
+```
+
+### Authorization
+
+To decide who is able to use a command yourself, add an `authorize` method to it. It receives the same parameters as the `handle` method:
+
+```php
+/**
+ * Determine if the user is authorized to use the command.
+ */
+public function authorize(Message $message): bool
+{
+    return $message->member->roles->has('123456789012345678');
+}
+```
+
+To tell the user why they are not allowed to use the command, return a response instead:
+
+```php
+use Illuminate\Auth\Access\Response;
+
+public function authorize(Message $message): Response
+{
+    return $message->member->roles->has('123456789012345678')
+        ? Response::allow()
+        : Response::deny('You need the Moderator role to use this command.');
+}
 ```
 
 ### Servers

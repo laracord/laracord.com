@@ -77,4 +77,4 @@ protected string|int $type = 'user';
 
 ## Restricting Context Menus
 
-Context menus support the same options as [slash commands](/docs/3.x/slash-commands#content-restricting-slash-commands), such as the `admin`, `guild`, and `permissions` properties.
+Context menus support the same options as [slash commands](/docs/3.x/slash-commands#content-restricting-slash-commands), such as the `admin` and `permissions` properties and the `authorize` method.
