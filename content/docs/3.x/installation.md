@@ -182,7 +182,8 @@ php artisan bot:boot
 
 There are a few differences to be aware of:
 
-- The `make:command` and `make:event` commands now create Discord commands and events. To create a console command, use the `make:console-command` command.
+- Discord classes belong in the `app/Discord` directory. For example, commands are created in `app/Discord/Commands` instead of `app/Commands`.
+- To create a Discord command or event, use the `make:discord-command` and `make:discord-event` commands. The `make:command` and `make:event` commands are still the ones provided by Laravel.
 - Your bot starts its own [HTTP server](/docs/3.x/http-server), which serves your application's routes on port `8080`. If your application is already available using a web server, set `HTTP_SERVER=false` in your `.env` file.
 - To use bot admins or log in with Discord, your `users` table needs the `username`, `discord_id`, and `is_admin` columns.
 - Logs and cached files are stored in the `.laracord` directory, which you should add to your `.gitignore` file.
