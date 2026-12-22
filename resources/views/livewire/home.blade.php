@@ -191,27 +191,9 @@
       x-intersect:enter="activeSection = $el.id"
       class="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 overflow-hidden"
     >
-      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(229,57,43,0.15)_0%,rgba(229,57,43,0.08)_40%,transparent_70%)]"
-           style="animation: breathe 3s ease-in-out infinite;"></div>
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_70%,rgba(229,57,43,0.1)_0%,transparent_50%)]"
-           style="animation: float 6s ease-in-out infinite;"></div>
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(229,57,43,0.08)_0%,transparent_40%)]"
-           style="animation: float-reverse 8s ease-in-out infinite;"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(229,57,43,0.07)_0%,transparent_65%)]"></div>
 
-      <div class="absolute top-1/4 left-1/4 w-4 h-4 bg-primary-500/40 rounded-full blur-sm"
-           style="animation: drift 12s linear infinite;"></div>
-      <div class="absolute top-3/4 right-1/3 w-3 h-3 bg-primary-400/50 rounded-full blur-sm"
-           style="animation: drift-reverse 10s linear infinite;"></div>
-      <div class="absolute bottom-1/3 left-2/3 w-3 h-3 bg-primary-500/30 rounded-full blur-sm"
-           style="animation: drift 14s linear infinite;"></div>
-      <div class="absolute top-1/2 right-1/4 w-2 h-2 bg-primary-600/60 rounded-full blur-sm"
-           style="animation: drift 16s linear infinite;"></div>
-      <div class="absolute bottom-1/4 left-1/3 w-2 h-2 bg-primary-400/40 rounded-full blur-sm"
-           style="animation: drift-reverse 11s linear infinite;"></div>
-
-      <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/80 via-transparent to-[#0a0a0a]/40"></div>
-
-      <div class="relative z-10 max-w-6xl mx-auto text-center">
+      <div class="relative z-10 w-full max-w-6xl mx-auto text-center">
         <a
           href="{{ route('docs.show', ['version' => '3.x', 'page' => 'whats-new']) }}"
           wire:navigate
@@ -224,16 +206,16 @@
 
         <div class="mb-8">
           <h1 class="text-6xl md:text-8xl font-bold text-white mb-4 tracking-tight">
-            Lara<span class="bg-gradient-to-r from-primary-500 to-primary-400 bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(229,57,43,0.5)] animate-pulse-glow">cord</span>
+            Lara<span class="text-primary-500">cord</span>
           </h1>
 
-          <p class="text-xl md:text-2xl text-white/80 mb-8 max-w-3xl mx-auto leading-relaxed font-medium">
+          <p class="text-xl md:text-2xl text-white/60 mb-8 max-w-3xl mx-auto leading-relaxed text-balance">
             A framework for building Discord bots with Laravel.
           </p>
         </div>
 
         <div class="mb-12">
-          <div class="max-w-4xl w-full mx-auto">
+          <div class="max-w-3xl w-full mx-auto">
             <div class="bg-[#1a1a1a]/80 backdrop-blur-sm rounded-lg border border-[#333333] overflow-hidden shadow-2xl min-w-full max-w-3xl mx-auto">
               <div class="bg-[#1a1a1a] border-b border-[#333333] px-4 py-3 flex items-center gap-2">
                 <div class="flex gap-2">
@@ -398,7 +380,7 @@
           <a
             href="{{ route('docs') }}"
             wire:navigate
-            class="inline-flex items-center justify-center gap-2.5 whitespace-nowrap disabled:pointer-events-none disabled:opacity-50 shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive bg-primary hover:bg-primary/90 h-auto sm:h-11 w-full sm:w-auto bg-gradient-to-r from-primary-500 to-primary-400 hover:from-primary-400 hover:to-primary-500 text-white px-8 sm:px-12 py-4 sm:py-4.5 text-lg sm:text-lg font-semibold rounded-xl shadow-lg hover:shadow-[0_10px_40px_rgba(229,57,43,0.3)] transition-all duration-300 transform hover:scale-105"
+            class="inline-flex items-center justify-center gap-2.5 whitespace-nowrap disabled:pointer-events-none disabled:opacity-50 shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive h-auto sm:h-12 w-full sm:w-auto bg-primary-500 hover:bg-primary-600 text-white px-8 py-3.5 sm:py-0 text-base font-medium rounded-lg transition-colors"
           >
             Get Started
             <x-lucide-arrow-right class="w-4.5 h-4.5 sm:w-4.5 sm:h-4.5" />
@@ -406,7 +388,7 @@
 
           <a
             href="https://laracord.com/discord"
-            class="inline-flex items-center justify-center gap-2.5 whitespace-nowrap disabled:pointer-events-none disabled:opacity-50 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive shadow-xs dark:bg-input/30 dark:border-input dark:hover:bg-input/50 h-auto sm:h-11 w-full sm:w-auto border-2 border-[#666666] text-white/80 hover:bg-[#1a1a1a] hover:text-white hover:border-accent px-8 sm:px-12 py-4 sm:py-4.5 text-lg sm:text-lg font-semibold bg-transparent rounded-xl transition-all duration-300"
+            class="inline-flex items-center justify-center gap-2.5 whitespace-nowrap disabled:pointer-events-none disabled:opacity-50 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive shadow-xs dark:bg-input/30 dark:border-input dark:hover:bg-input/50 h-auto sm:h-12 w-full sm:w-auto border border-white/15 hover:border-white/30 text-white/80 hover:text-white px-8 py-3.5 sm:py-0 text-base font-medium rounded-lg transition-colors"
           >
             Join the Community
             <x-icon name="discord" class="w-4.5 h-4.5 sm:w-4.5 sm:h-4.5" />
@@ -420,20 +402,18 @@
       x-intersect:enter="activeSection = $el.id"
       class="py-24 px-4 relative"
     >
-      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary-500/10 to-transparent"></div>
-      <div class="absolute inset-0 bg-gradient-radial from-primary-500/5 via-transparent to-transparent"></div>
 
       <div class="max-w-7xl mx-auto relative z-10">
-        <div class="text-center mb-20">
-          <h2 class="text-5xl md:text-6xl font-bold text-white mb-8 tracking-tight">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-balance text-white mb-5">
             A Complete Framework for Discord Bots
           </h2>
 
-          <p class="text-xl md:text-2xl text-white/80 max-w-4xl mx-auto leading-relaxed font-medium">
+          <p class="text-lg text-white/60 max-w-2xl mx-auto leading-relaxed text-balance">
             Laracord gives you commands, events, and tasks for Discord, along with everything you already use in Laravel.
           </p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           @foreach ([
             ['icon' => 'terminal', 'title' => 'Powered by Laravel', 'description' => 'Use Eloquent, queues, validation, and the rest of Laravel 13 in every part of your bot.'],
             ['icon' => 'puzzle', 'title' => 'Plugins', 'description' => 'Share commands, events, and other features between your bots.'],
@@ -444,17 +424,17 @@
             ['icon' => 'clock', 'title' => 'Background Tasks', 'description' => 'Run tasks in the background to post updates, send reminders, or change the status of your bot.'],
             ['icon' => 'shield-check', 'title' => 'Error Handling', 'description' => 'When something goes wrong, the error is logged and your bot keeps running.']
           ] as $feature)
-            <div class="flex flex-col gap-6 border py-6 shadow-sm bg-[#1a1a1a]/70 backdrop-blur-sm border-[#333333] hover:border-primary-500/60 hover:shadow-[0_0_30px_rgba(229,57,43,0.2)] hover:bg-[#1a1a1a]/90 transition-all duration-500 group rounded-xl overflow-hidden transform hover:scale-[1.02]">
+            <div class="border bg-[#121212] border-[#333333]/70 hover:border-white/20 transition-colors rounded-xl">
               <div class="p-6">
-                <div class="mb-4">
-                  <x-icon name="lucide-{{ $feature['icon'] }}" class="w-10 h-10 text-primary-500 mb-3 group-hover:scale-125 group-hover:text-primary-500/80 group-hover:drop-shadow-[0_0_8px_rgba(229,57,43,0.6)] transition-all duration-500" />
+                <div class="mb-5">
+                  <x-icon name="lucide-{{ $feature['icon'] }}" class="w-7 h-7 stroke-[1.5] text-primary-500" />
                 </div>
 
-                <h3 class="text-lg font-bold text-white mb-3 group-hover:text-primary-500 transition-colors duration-300">
+                <h3 class="font-medium text-white mb-2">
                   {{ $feature['title'] }}
                 </h3>
 
-                <p class="text-sm text-white/80 leading-relaxed font-medium">
+                <p class="text-sm text-white/60 leading-relaxed text-pretty">
                   {{ $feature['description'] }}
                 </p>
               </div>
@@ -469,14 +449,13 @@
       x-intersect:enter="activeSection = $el.id"
       class="py-20 px-4 relative"
     >
-      <div class="absolute inset-0 bg-gradient-to-b from-[#2a2a2a]/20 to-transparent pointer-events-none"></div>
       <div class="max-w-7xl mx-auto relative">
         <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary-400 via-primary-500 to-primary-500/80 bg-clip-text text-transparent mb-6">
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-balance text-white mb-5">
             Written Like the Rest of Laravel
           </h2>
 
-          <p class="text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
+          <p class="text-lg text-white/60 max-w-2xl mx-auto leading-relaxed text-balance">
             Commands, events, and tasks are simple classes that live in your app directory.
           </p>
         </div>
@@ -497,10 +476,10 @@
                 <button
                   @click="activeTab = tab"
                   :class="{
-                    'bg-primary-500 hover:bg-primary-500/90 text-white shadow-lg shadow-primary-500/25 border border-primary-500/20': activeTab === tab,
-                    'text-white/80 hover:text-white hover:bg-[#1a1a1a]/50 border border-transparent hover:border-[#333333]/50 hover:shadow-[0_0_20px_rgba(229,57,43,0.1)]': activeTab !== tab
+                    'bg-white/8 text-white': activeTab === tab,
+                    'text-white/60 hover:text-white': activeTab !== tab
                   }"
-                  class="inline-flex items-center gap-2 whitespace-nowrap rounded-md text-sm font-medium disabled:pointer-events-none disabled:opacity-50 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] h-9 px-4 py-2 w-full justify-start text-left transition-all duration-300 capitalize"
+                  class="inline-flex items-center gap-2 whitespace-nowrap rounded-md text-sm font-medium disabled:pointer-events-none disabled:opacity-50 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] h-9 px-4 py-2 w-full justify-start text-left transition-colors"
                   x-text="tabs[tab]"
                 >
                 </button>
@@ -511,69 +490,41 @@
           <div class="lg:w-3/4">
             @foreach ([
               'commands' => [
-                'title' => 'Commands',
-                'description' => 'Chat commands with interactive components',
                 'filename' => 'PingCommand.php',
                 'file' => 'command.php',
               ],
               'slash-commands' => [
-                'title' => 'Slash Commands',
-                'description' => 'Auto-syncing slash commands with full Discord API support',
                 'filename' => 'HelloSlashCommand.php',
                 'file' => 'slash-command.php',
               ],
               'listeners' => [
-                'title' => 'Event Listeners',
-                'description' => 'React to Discord events with elegant Laravel event listeners',
                 'filename' => 'MessageListener.php',
                 'file' => 'listener.php',
               ],
               'tasks' => [
-                'title' => 'Tasks',
-                'description' => 'Run timed tasks in the ReactPHP event loop',
                 'filename' => 'ReminderTask.php',
                 'file' => 'task.php',
               ],
               'middleware' => [
-                'title' => 'Middleware',
-                'description' => 'Process commands and interactions with custom middleware',
                 'filename' => 'ExampleMiddleware.php',
                 'file' => 'middleware.php',
               ],
             ] as $key => $item)
-              <div x-show="activeTab === '{{ $key }}'" class="flex flex-col gap-6 rounded-xl border bg-[#1a1a1a]/90 backdrop-blur-sm border-[#333333]/60 shadow-2xl shadow-[#0a0a0a]/50 overflow-hidden ring-1 ring-white/5 hover:shadow-[0_0_40px_rgba(229,57,43,0.1)] transition-all duration-300">
-                <div class="p-0">
-                  <div class="p-6 border-b border-[#333333]/60 bg-gradient-to-r from-[#1a1a1a]/80 to-[#1a1a1a]/60 backdrop-blur-sm">
-                    <h3 class="text-2xl font-bold text-white mb-2">
-                      {{ $item['title'] }}
-                    </h3>
-
-                    <p class="text-white/80/90 leading-relaxed">
-                      {{ $item['description'] }}
-                    </p>
+              <div x-show="activeTab === '{{ $key }}'" class="rounded-xl border bg-[#121212] border-[#333333]/70 overflow-hidden">
+                <div class="px-6 py-3 flex items-center gap-2 border-b border-[#333333]/70">
+                  <div class="flex gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
                   </div>
 
-                  <div class="relative">
-                    <div class="bg-[#0a0a0a]/90 backdrop-blur-sm px-4 py-3 flex items-center gap-2 border-b border-[#333333]/40">
-                      <div class="flex gap-2">
-                        <div class="w-3 h-3 rounded-full bg-red-500 shadow-sm"></div>
-                        <div class="w-3 h-3 rounded-full bg-yellow-500 shadow-sm"></div>
-                        <div class="w-3 h-3 rounded-full bg-green-500 shadow-sm"></div>
-                      </div>
+                  <div class="text-white/50 text-sm ml-2 font-mono">{{ $item['filename'] }}</div>
+                </div>
 
-                      <div class="text-white/80/80 text-sm ml-4">{{ $item['filename'] }}</div>
-                    </div>
-
-                    <div class="relative bg-gradient-to-br from-[#0a0a0a]/95 to-[#1a1a1a]/60 backdrop-blur-sm">
-                      <div class="p-6 text-sm overflow-x-auto font-mono scrollbar-thin scrollbar-track-[#1a1a1a] scrollbar-thumb-primary-500/60 hover:scrollbar-thumb-primary-500/80 [&_pre]:m-0 [&_pre]:bg-transparent! [&_code]:text-sm [&_code]:leading-relaxed">
-                        {!! app(Phiki::class)->codeToHtml(
-                          file_get_contents(resource_path("views/examples/{$item['file']}")), Grammar::Php, Theme::GithubDark
-                        ) !!}
-                      </div>
-
-                      <div class="absolute inset-0 bg-gradient-to-t from-primary-500/3 to-transparent pointer-events-none opacity-60"></div>
-                    </div>
-                  </div>
+                <div class="p-6 text-sm overflow-x-auto font-mono scrollbar-thin scrollbar-track-transparent scrollbar-thumb-white/10 [&_pre]:m-0 [&_pre]:bg-transparent! [&_code]:text-sm [&_code]:leading-relaxed">
+                  {!! app(Phiki::class)->codeToHtml(
+                    file_get_contents(resource_path("views/examples/{$item['file']}")), Grammar::Php, Theme::GithubDark
+                  ) !!}
                 </div>
               </div>
             @endforeach
@@ -584,14 +535,13 @@
 
     {{--
     <section class="py-24 px-4 relative">
-      <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-[#0a0a0a]/20 to-[#0a0a0a]"></div>
       <div class="max-w-6xl mx-auto relative z-10">
         <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-balance text-white mb-5">
             Built with <span class="text-primary-500">Developers</span> in Mind
           </h2>
 
-          <p class="text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
+          <p class="text-lg text-white/60 max-w-2xl mx-auto leading-relaxed text-balance">
             Join thousands of other developers who are building amazing Discord bots with Laracord.
           </p>
         </div>
@@ -638,14 +588,13 @@
     </section> --}}
 
     <section class="py-24 px-4 relative">
-      <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-[#1a1a1a]/30 to-[#0a0a0a]"></div>
       <div class="max-w-6xl mx-auto relative z-10">
         <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-balance text-white mb-5">
             Built on Open Source
           </h2>
 
-          <p class="text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
+          <p class="text-lg text-white/60 max-w-2xl mx-auto leading-relaxed text-balance">
             Laracord would not be possible without these projects.
           </p>
         </div>
@@ -675,17 +624,17 @@
               href="{{ $item['link'] }}"
               target="_blank"
               rel="noopener noreferrer"
-              class="bg-[#1a1a1a]/50 backdrop-blur-sm border border-[#333333] hover:border-primary-500/50 hover:shadow-[0_0_30px_rgba(229,57,43,0.15)] hover:scale-[1.02] rounded-xl p-6 transition-all duration-300 group"
+              class="bg-[#121212] border border-[#333333]/70 hover:border-white/20 rounded-xl p-6 transition-colors"
             >
-              <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-primary-500/20 to-primary-500/10 flex items-center justify-center mb-4 group-hover:from-primary-500/30 group-hover:to-primary-500/20 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-primary-500/25">
-                <x-icon name="lucide-{{ $item['icon'] }}" class="w-6 h-6 text-primary-500 group-hover:scale-110 transition-transform duration-300" />
+              <div class="w-10 h-10 rounded-lg bg-primary-500/10 flex items-center justify-center mb-5">
+                <x-icon name="lucide-{{ $item['icon'] }}" class="w-5 h-5 text-primary-500" />
               </div>
 
-              <h3 class="text-xl font-bold text-white mb-3 group-hover:text-primary-500 transition-colors duration-300">
+              <h3 class="text-lg font-medium text-white mb-2">
                 {{ $item['title'] }}
               </h3>
 
-              <p class="text-white/80 leading-relaxed">
+              <p class="text-white/60 leading-relaxed text-pretty">
                 {{ $item['description'] }}
               </p>
             </a>
@@ -699,7 +648,7 @@
               href="https://github.com/laracord/framework"
               target="_blank"
               rel="noopener noreferrer"
-              class="text-primary-500 hover:text-primary-500/80 transition-colors font-medium"
+              class="inline-block text-primary-500 hover:text-primary-500/80 transition-colors font-medium"
             >
               View the framework &rarr;
             </a>
@@ -713,15 +662,14 @@
       x-intersect:enter="activeSection = $el.id"
       class="py-24 px-4 relative"
     >
-      <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-[#0a0a0a]/30 to-[#0a0a0a]"></div>
 
       <div class="max-w-6xl mx-auto relative z-10">
         <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-balance text-white mb-5">
             Create Your First Bot
           </h2>
 
-          <p class="text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
+          <p class="text-lg text-white/60 max-w-2xl mx-auto leading-relaxed text-balance">
             All you need is PHP 8.3 or greater, Composer, and a bot token from Discord.
           </p>
         </div>
@@ -744,9 +692,9 @@
                       }, 1500);
                     });
                   "
-                  class="bg-[#1a1a1a]/50 flex flex-col backdrop-blur-sm border border-[#333333] rounded-xl p-8 h-full hover:border-primary-500/50 hover:shadow-[0_0_30px_rgba(229,57,43,0.15)] hover:scale-[1.02] transition-all duration-300 group cursor-pointer"
+                  class="bg-[#121212] flex flex-col border border-[#333333]/70 rounded-xl p-6 h-full hover:border-white/20 transition-colors cursor-pointer"
                 @else
-                  class="bg-[#1a1a1a]/50 flex flex-col backdrop-blur-sm border border-[#333333] rounded-xl p-8 h-full hover:border-primary-500/50 hover:shadow-[0_0_30px_rgba(229,57,43,0.15)] hover:scale-[1.02] transition-all duration-300 group"
+                  class="bg-[#121212] flex flex-col border border-[#333333]/70 rounded-xl p-6 h-full hover:border-white/20 transition-colors"
                 @endif
               >
                 @if ($loop->first)
@@ -766,25 +714,25 @@
                 @endif
 
                 <div class="flex items-center mb-6">
-                  <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-primary-500 to-primary-500/70 flex items-center justify-center shadow-lg shadow-primary-500/25 group-hover:shadow-primary-500/40 group-hover:scale-110 transition-all duration-300">
-                    <x-icon name="lucide-{{ $step['icon'] }}" class="w-6 h-6 text-white" />
+                  <div class="w-10 h-10 rounded-lg bg-primary-500/10 flex items-center justify-center">
+                    <x-icon name="lucide-{{ $step['icon'] }}" class="w-5 h-5 text-primary-500" />
                   </div>
 
                   <div class="ml-4">
-                    <div class="text-sm font-medium text-primary-500">Step {{ $i + 1 }}</div>
+                    <div class="text-sm text-white/50">Step {{ $i + 1 }}</div>
 
-                    <h3 class="text-xl font-bold text-white group-hover:text-primary-500 transition-colors duration-300">
+                    <h3 class="text-lg font-medium text-white">
                       {{ $step['title'] }}
                     </h3>
                   </div>
                 </div>
 
-                <p class="text-white/80 mb-6 leading-relaxed">
+                <p class="text-white/60 mb-6 leading-relaxed text-pretty">
                   {{ $step['description'] }}
                 </p>
 
-                <div class="mt-auto bg-[#0a0a0a]/50 backdrop-blur-sm rounded-lg p-4 border border-[#333333] group-hover:border-primary-500/30 transition-colors duration-300 h-16 flex items-center">
-                  <code class="text-primary-500 font-mono text-sm break-words">{{ $step['command'] }}</code>
+                <div class="mt-auto bg-[#0a0a0a] rounded-lg px-4 py-3 border border-[#333333]/70 h-16 flex items-center">
+                  <code class="text-white/80 font-mono text-sm break-words">{{ $step['command'] }}</code>
                 </div>
               </div>
             </div>
@@ -795,10 +743,10 @@
           <a
             href="{{ route('docs') }}"
             wire:navigate
-            class="bg-gradient-to-r from-primary-500 to-primary-500/80 text-white px-8 py-4 rounded-lg font-semibold hover:from-primary-500/90 hover:to-primary-500/70 hover:shadow-[0_0_25px_rgba(229,57,43,0.4)] hover:scale-105 transition-all duration-300 group inline-flex items-center mx-auto"
+            class="inline-flex items-center justify-center gap-2.5 h-12 px-8 bg-primary-500 hover:bg-primary-600 text-white text-base font-medium rounded-lg transition-colors"
           >
             <span>Read the Documentation</span>
-            <x-lucide-arrow-right class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+            <x-lucide-arrow-right class="w-4.5 h-4.5" />
           </a>
         </div>
       </div>
@@ -809,14 +757,13 @@
       x-intersect:enter="activeSection = $el.id"
       class="py-24 px-4 relative"
     >
-      <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-[#1a1a1a]/20 to-[#0a0a0a]"></div>
       <div class="max-w-4xl mx-auto relative z-10">
         <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-balance text-white mb-5">
             Frequently Asked Questions
           </h2>
 
-          <p class="text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
+          <p class="text-lg text-white/60 max-w-2xl mx-auto leading-relaxed text-balance">
             If your question is not answered here, feel free to ask us on Discord.
           </p>
         </div>
@@ -849,23 +796,19 @@
             ],
           ] as $index => $item)
             <div
-              class="bg-[#1a1a1a]/50 backdrop-blur-sm border border-[#333333] rounded-xl overflow-hidden transition-all duration-300 hover:border-primary-500/50 hover:shadow-[0_0_30px_rgba(229,57,43,0.15)] hover:bg-[#1a1a1a]/70 group"
-              :class="{ 'border-primary-500/50 shadow-[0_0_30px_rgba(229,57,43,0.15)]': openFaq === {{ $index }} }"
+              class="bg-[#121212] border border-[#333333]/70 rounded-xl overflow-hidden transition-colors hover:border-white/20"
             >
               <button
-                class="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-[#2a2a2a]/30 transition-colors"
+                class="w-full px-6 py-4 text-left flex items-center justify-between gap-4"
                 @click="openFaq = openFaq === {{ $index }} ? null : {{ $index }}"
               >
-                <span
-                  class="text-lg font-semibold transition-colors duration-300"
-                  :class="openFaq === {{ $index }} ? 'text-primary-500' : 'text-white group-hover:text-primary-500'"
-                >
+                <span class="font-medium text-white">
                   {{ $item['question'] }}
                 </span>
 
                 <span
-                  class="transition-all duration-300"
-                  :class="openFaq === {{ $index }} ? 'rotate-180 text-primary-500' : 'text-white/80 group-hover:text-primary-500'"
+                  class="text-white/50 transition-transform duration-200"
+                  :class="{ 'rotate-180': openFaq === {{ $index }} }"
                 >
                   <x-lucide-chevron-down class="w-5 h-5" />
                 </span>
@@ -874,9 +817,9 @@
               <div
                 x-show="openFaq === {{ $index }}"
                 x-collapse
-                class="px-6 py-4"
+                class="px-6 pb-5"
               >
-                <div class="text-white/80 leading-relaxed">
+                <div class="text-white/60 leading-relaxed">
                   {{ $item['answer'] }}
                 </div>
               </div>
@@ -888,19 +831,19 @@
 
     <section class="py-24 px-4 bg-[#111111]/50">
       <div class="max-w-4xl mx-auto text-center">
-        <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-balance text-white mb-5">
           Start Building Your Bot
         </h2>
 
-        <p class="text-xl text-white/80 mb-12 max-w-2xl mx-auto leading-relaxed">
+        <p class="text-lg text-white/60 mb-10 max-w-2xl mx-auto leading-relaxed text-balance">
           The installation guide will walk you through creating your first bot.
         </p>
 
-        <div class="flex flex-col sm:flex-row gap-6 justify-center">
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <a
             wire:navigate
             href="{{ route('docs') }}"
-            class="inline-flex items-center justify-center gap-2 text-lg font-semibold bg-primary-500 hover:bg-primary-600 text-white px-8 py-4 rounded-lg transition-colors"
+            class="inline-flex items-center justify-center gap-2 h-12 text-base font-medium bg-primary-500 hover:bg-primary-600 text-white px-8 rounded-lg transition-colors"
           >
             Get Started
             <x-lucide-arrow-right class="w-5 h-5" />
@@ -910,7 +853,7 @@
             href="https://github.com/laracord/laracord"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 text-lg font-semibold border border-white/20 text-white/90 hover:bg-white/5 px-8 py-4 rounded-lg transition-colors"
+            class="inline-flex items-center justify-center gap-2 h-12 text-base font-medium border border-white/15 hover:border-white/30 text-white/80 hover:text-white px-8 rounded-lg transition-colors"
           >
             View on GitHub
             <x-lucide-github class="w-5 h-5" />
