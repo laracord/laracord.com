@@ -64,7 +64,7 @@ class Show extends Component
     private function configureSeo(): void
     {
         seo()
-            ->title("{$this->page->title} Docs | Laracord")
+            ->title("{$this->page->title} | Laracord {$this->version}")
             ->canonical(route('docs.show', [
                 'version' => $this->version,
                 'page' => $this->page->slug,
