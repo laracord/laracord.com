@@ -1,0 +1,331 @@
+---
+slug: slash-commands
+version: 3.x
+title: 'Slash Commands'
+description: 'Create Discord slash commands with options, subcommands, and autocomplete.'
+priority: 2
+group: Usage
+---
+
+## Introduction
+
+Slash commands are suggested by Discord when a user types `/` in a server that your bot is in. Discord shows their description, asks for their options, and makes sure that the values are valid before your bot receives them.
+
+When your bot boots, its slash commands are created, updated, and deleted on Discord to match the ones in your code.
+
+> #### Warning
+>
+> Slash commands that were not created by your bot's code are deleted. You should never start Laracord using the token of another bot that has slash commands.
+
+## Generating Slash Commands
+
+To create a new slash command, use the `make:slash-command` command:
+
+```bash
+php laracord make:slash-command RollCommand
+```
+
+The command will be placed in your bot's `app/SlashCommands` directory, where it is registered automatically:
+
+```php
+<?php
+
+namespace App\SlashCommands;
+
+use Discord\Parts\Interactions\Command\Option;
+use Discord\Parts\Interactions\Interaction;
+use Laracord\Commands\SlashCommand;
+
+class RollCommand extends SlashCommand
+{
+    /**
+     * The command name.
+     *
+     * @var string
+     */
+    protected $name = 'roll';
+
+    /**
+     * The command description.
+     *
+     * @var string
+     */
+    protected $description = 'Roll the dice.';
+
+    /**
+     * The command options.
+     *
+     * @var array
+     */
+    protected $options = [
+        [
+            'name' => 'sides',
+            'description' => 'The number of sides.',
+            'type' => Option::INTEGER,
+        ],
+    ];
+
+    /**
+     * Handle the slash command.
+     */
+    public function handle(Interaction $interaction): void
+    {
+        $roll = rand(1, $this->value('sides', 6));
+
+        $this
+            ->message("You rolled a {$roll}!")
+            ->reply($interaction);
+    }
+}
+```
+
+Like [commands](/docs/3.x/commands#content-dependency-injection), the `handle` method may type-hint any dependencies that it needs. The `$interaction` parameter should not be renamed.
+
+### Private Responses
+
+To only show a response to the user who used the command, reply with an ephemeral message:
+
+```php
+$this
+    ->message('Only you can see this.')
+    ->reply($interaction, ephemeral: true);
+```
+
+## Options
+
+The `options` property contains the values that a user may provide. Every option needs a name, a description, and a type:
+
+```php
+use Discord\Parts\Interactions\Command\Option;
+
+/**
+ * The command options.
+ *
+ * @var array
+ */
+protected $options = [
+    [
+        'name' => 'user',
+        'description' => 'The user to warn.',
+        'type' => Option::USER,
+        'required' => true,
+    ],
+    [
+        'name' => 'reason',
+        'description' => 'The reason for the warning.',
+        'type' => Option::STRING,
+        'max_length' => 200,
+    ],
+];
+```
+
+The name of an option may only contain lowercase letters, numbers, and dashes. Required options must come before optional ones.
+
+The following types are available:
+
+| Type | Value |
+| --- | --- |
+| `Option::STRING` | Text |
+| `Option::INTEGER` | A whole number |
+| `Option::NUMBER` | Any number |
+| `Option::BOOLEAN` | `true` or `false` |
+| `Option::USER` | The ID of a user |
+| `Option::CHANNEL` | The ID of a channel |
+| `Option::ROLE` | The ID of a role |
+| `Option::MENTIONABLE` | The ID of a user or role |
+| `Option::ATTACHMENT` | The ID of an uploaded file |
+
+Options may also limit their value using the `choices`, `min_value`, `max_value`, `min_length`, `max_length`, and `channel_types` keys described in the [Discord documentation](https://discord.com/developers/docs/interactions/application-commands#application-command-object-application-command-option-structure).
+
+If your options need to be created dynamically, you may return them from the `options` method instead:
+
+```php
+/**
+ * Set the command options.
+ */
+public function options(): array
+{
+    return [
+        [
+            'name' => 'color',
+            'description' => 'Your favorite color.',
+            'type' => Option::STRING,
+            'choices' => Color::all()->map(fn (Color $color) => [
+                'name' => $color->name,
+                'value' => $color->hex,
+            ])->all(),
+        ],
+    ];
+}
+```
+
+### Retrieving Values
+
+You may retrieve the value of an option using the `value` method. If the user did not provide the option, the default value is returned:
+
+```php
+$reason = $this->value('reason');
+
+$reason = $this->value('reason', 'No reason given.');
+```
+
+To retrieve every value, call the `value` method without a name:
+
+```php
+$values = $this->value();
+```
+
+Users, channels, roles, and files are provided as an ID. You may use it to retrieve the full object from the interaction:
+
+```php
+$user = $interaction->data->resolved->users->get('id', $this->value('user'));
+
+$file = $interaction->data->resolved->attachments->get('id', $this->value('file'));
+```
+
+### Subcommands
+
+Subcommands allow a single command to do multiple things, such as `/ticket open` and `/ticket close`. Each of them may have its own options:
+
+```php
+protected $options = [
+    [
+        'name' => 'open',
+        'description' => 'Open a ticket.',
+        'type' => Option::SUB_COMMAND,
+        'options' => [
+            [
+                'name' => 'topic',
+                'description' => 'What do you need help with?',
+                'type' => Option::STRING,
+                'required' => true,
+            ],
+        ],
+    ],
+    [
+        'name' => 'close',
+        'description' => 'Close your ticket.',
+        'type' => Option::SUB_COMMAND,
+    ],
+];
+```
+
+The `option` method allows you to determine which subcommand was used, while the values of its options are retrieved using "dot" notation:
+
+```php
+public function handle(Interaction $interaction): void
+{
+    $response = $this->option('open')
+        ? "Your ticket about {$this->value('open.topic')} was opened."
+        : 'Your ticket was closed.';
+
+    $this
+        ->message($response)
+        ->reply($interaction);
+}
+```
+
+Subcommands may be grouped one level further using the `Option::SUB_COMMAND_GROUP` type.
+
+## Autocomplete
+
+Autocomplete suggests values to a user while they are typing. To provide suggestions for an option, return them from the `autocomplete` method:
+
+```php
+/**
+ * Set the autocomplete choices.
+ */
+public function autocomplete(): array
+{
+    return [
+        'topic' => ['Billing', 'Support'],
+    ];
+}
+```
+
+If the suggestion should be different from the value you receive, use the suggestion as the key:
+
+```php
+'topic' => [
+    'Billing questions' => 'billing',
+    'Technical support' => 'support',
+],
+```
+
+To search for suggestions, use a closure. It receives the interaction and what the user has typed so far:
+
+```php
+use App\Models\Topic;
+use Discord\Parts\Interactions\Interaction;
+
+public function autocomplete(): array
+{
+    return [
+        'topic' => fn (Interaction $interaction, mixed $value) => Topic::query()
+            ->where('name', 'like', "%{$value}%")
+            ->limit(25)
+            ->pluck('name'),
+    ];
+}
+```
+
+The options of a subcommand use "dot" notation, such as `open.topic`.
+
+Autocomplete is available for text and number options, and Discord shows up to 25 suggestions. Since they are only suggestions, users may still enter something else.
+
+## Restricting Slash Commands
+
+Slash commands support the same `admin`, `guild`, `directMessage`, `enabled`, and `isEnabled` options as [commands](/docs/3.x/commands#content-restricting-commands). 
+When someone who is not an admin uses an admin command, they are told that they do not have permission. You may change this response in the `bot` method of your `BotServiceProvider`:
+
+```php
+use Discord\Parts\Interactions\Interaction;
+use Laracord\Commands\SlashCommand;
+
+SlashCommand::deniedHandler(function (Interaction $interaction) use ($bot) {
+    $bot
+        ->message('Nice try.')
+        ->reply($interaction, ephemeral: true);
+});
+```
+
+### Permissions
+
+To hide a command from users who do not have certain permissions in a server, use the `permissions` property:
+
+```php
+/**
+ * The permissions required to use the command.
+ *
+ * @var array
+ */
+protected $permissions = ['manage_guild'];
+```
+
+A server's admins are able to change who can use the command in their server's settings.
+
+### Age-Restricted Commands
+
+To only allow a command in age-restricted channels, set its `nsfw` property to `true`:
+
+```php
+/**
+ * Determine if the command is not safe for work.
+ */
+protected bool $nsfw = true;
+```
+
+### Rate Limiting
+
+You may limit how often a user is able to use a command using the `ThrottleCommands` [middleware](/docs/3.x/middleware). For example, the following command may be used five times per minute:
+
+```php
+use Laracord\Commands\Middleware\ThrottleCommands;
+
+/**
+ * The middleware to be applied to the command.
+ */
+protected array $middleware = [
+    ThrottleCommands::class.':5,1',
+];
+```
