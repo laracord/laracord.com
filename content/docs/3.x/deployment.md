@@ -89,6 +89,47 @@ sudo supervisorctl update
 sudo supervisorctl start my-bot
 ```
 
+## Standalone Executables
+
+If you do not want to install PHP on your server, you may use [PHPacker](https://phpacker.dev) to combine your bot and PHP into a single executable. To get started, install PHPacker using Composer:
+
+```shell
+composer global require phpacker/phpacker
+```
+
+Next, build your bot using a name that ends in `.phar`. Then, pass the build to PHPacker along with the platform and architecture of your server:
+
+```shell
+php laracord bot:build my-bot.phar
+
+phpacker build linux x64 --src=./builds/my-bot.phar --dest=./builds --php=8.4
+```
+
+The executable will be available at `builds/linux/linux-x64`. Copy it to your server with your `.env` file next to it, then run it:
+
+```shell
+./linux-x64
+```
+
+You may also build executables for `mac` and `windows`, or use `all` to build one for every platform.
+
+> [!WARNING]
+> Standalone executables do not support [sharding](/docs/3.x/sharding) and only include [the most common PHP extensions](https://github.com/phpacker/php-bin/blob/main/php-extensions.txt).
+
+### PHP Settings
+
+Standalone executables may use up to 128 MB of memory by default. To change this or any other PHP setting, create a `phpacker.ini` file:
+
+```ini title=phpacker.ini
+memory_limit = 512M
+```
+
+Then, pass the file to PHPacker using the `--ini` option:
+
+```shell
+phpacker build linux x64 --src=./builds/my-bot.phar --dest=./builds --php=8.4 --ini=./phpacker.ini
+```
+
 ## Pterodactyl
 
 If you use [Pterodactyl](https://pterodactyl.io) to manage your servers, you may run your bot using the official [Laracord egg](https://github.com/laracord/egg). After importing the egg and creating a server, upload your build and `.env` file and start the server. If your build is not named `laracord`, update the **Laracord Binary** variable of the server.
