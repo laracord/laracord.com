@@ -63,7 +63,7 @@
             class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive shadow-xs h-8 rounded-md gap-1.5 px-3 bg-primary-500 hover:bg-primary-500/90 text-white"
           >
             Documentation
-            <x-lucide-external-link class="w-4 h-4" />
+            <x-lucide-book-open class="w-4 h-4" />
           </a>
         </div>
 
@@ -173,7 +173,7 @@
           </a>
 
           <a
-            href="https://twitter.com/laracord"
+            href="https://twitter.com/laracordphp"
             target="_blank"
             rel="noopener noreferrer"
             class="w-10 h-10 rounded-lg bg-[#1a1a1a] hover:bg-[#2a2a2a] flex items-center justify-center transition-colors group"
@@ -675,7 +675,7 @@
               href="{{ $item['link'] }}"
               target="_blank"
               rel="noopener noreferrer"
-              class="bg-[#1a1a1a]/50 backdrop-blur-sm border-[#333333] hover:border-primary-500/50 hover:shadow-[0_0_30px_rgba(229,57,43,0.15)] hover:scale-[1.02] rounded-xl p-6 transition-all duration-300 group"
+              class="bg-[#1a1a1a]/50 backdrop-blur-sm border border-[#333333] hover:border-primary-500/50 hover:shadow-[0_0_30px_rgba(229,57,43,0.15)] hover:scale-[1.02] rounded-xl p-6 transition-all duration-300 group"
             >
               <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-primary-500/20 to-primary-500/10 flex items-center justify-center mb-4 group-hover:from-primary-500/30 group-hover:to-primary-500/20 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-primary-500/25">
                 <x-icon name="lucide-{{ $item['icon'] }}" class="w-6 h-6 text-primary-500 group-hover:scale-110 transition-transform duration-300" />
@@ -728,14 +728,14 @@
 
         <div class="grid md:grid-cols-3 gap-8">
           @foreach ([
-            ['icon' => 'terminal', 'title' => 'Install Laracord', 'description' => 'Get started with a single Composer command.', 'command' => 'composer create-project laracord/laracord my-discord-bot'],
+            ['icon' => 'terminal', 'title' => 'Install Laracord', 'description' => 'Get started with a single Composer command.', 'command' => 'composer create-project laracord/laracord my-bot'],
             ['icon' => 'settings', 'title' => 'Configure Your Bot', 'description' => 'Add your Discord bot token to the .env file.', 'command' => 'DISCORD_TOKEN=<token>'],
             ['icon' => 'rocket', 'title' => 'Launch Your Bot', 'description' => 'Launch your bot and begin interacting with Discord in real time.', 'command' => 'php laracord']
           ] as $i => $step)
             <div class="relative group/step" x-data="{ copied: false }">
               <div
                 @if ($loop->first)
-                  x-clipboard.raw="composer create-project laracord/laracord"
+                  x-clipboard.raw="{{ $step['command'] }}"
                   x-on:click="
                     $nextTick(() => {
                       copied = true;
@@ -744,9 +744,9 @@
                       }, 1500);
                     });
                   "
-                  class="bg-[#1a1a1a]/50 flex flex-col backdrop-blur-sm border-[#333333] rounded-xl p-8 h-full hover:border-primary-500/50 hover:shadow-[0_0_30px_rgba(229,57,43,0.15)] hover:scale-[1.02] transition-all duration-300 group cursor-pointer"
+                  class="bg-[#1a1a1a]/50 flex flex-col backdrop-blur-sm border border-[#333333] rounded-xl p-8 h-full hover:border-primary-500/50 hover:shadow-[0_0_30px_rgba(229,57,43,0.15)] hover:scale-[1.02] transition-all duration-300 group cursor-pointer"
                 @else
-                  class="bg-[#1a1a1a]/50 flex flex-col backdrop-blur-sm border-[#333333] rounded-xl p-8 h-full hover:border-primary-500/50 hover:shadow-[0_0_30px_rgba(229,57,43,0.15)] hover:scale-[1.02] transition-all duration-300 group"
+                  class="bg-[#1a1a1a]/50 flex flex-col backdrop-blur-sm border border-[#333333] rounded-xl p-8 h-full hover:border-primary-500/50 hover:shadow-[0_0_30px_rgba(229,57,43,0.15)] hover:scale-[1.02] transition-all duration-300 group"
                 @endif
               >
                 @if ($loop->first)
@@ -784,7 +784,7 @@
                 </p>
 
                 <div class="mt-auto bg-[#0a0a0a]/50 backdrop-blur-sm rounded-lg p-4 border border-[#333333] group-hover:border-primary-500/30 transition-colors duration-300 h-16 flex items-center">
-                  <code class="text-primary-500 font-mono text-sm break-all">{{ $step['command'] }}</code>
+                  <code class="text-primary-500 font-mono text-sm break-words">{{ $step['command'] }}</code>
                 </div>
               </div>
             </div>
