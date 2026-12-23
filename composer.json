@@ -20,7 +20,7 @@
     "mallardduck/blade-lucide-icons": "^1.23",
     "phiki/phiki": "^2.2",
     "romanzipp/laravel-seo": "^2.6",
-    "ryangjchandler/orbit": "^1.2"
+    "ryangjchandler/orbit": "^2.0"
   },
   "require-dev": {
     "fakerphp/faker": "^1.9.1",
