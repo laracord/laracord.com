@@ -13,7 +13,7 @@
     "laravel-vite-plugin": "^3.2.1",
     "tailwind-scrollbar": "^4.0.2",
     "tailwindcss": "^4.1.12",
-    "vite": "^8.4.5"
+    "vite": "^8.4.6"
   },
   "dependencies": {
     "@alpinejs/intersect": "^3.14.9",
